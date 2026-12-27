@@ -1,12 +1,12 @@
 ---
 name: skill-craft
 description: >-
-  Drafts, extracts, or refactors Agent Skills (SKILL.md) grounded in real
-  workflows, execution traces, and project artifacts. Use when creating a new
-  skill, turning a completed task or runbook into a reusable skill, or
-  rewriting a skill after an audit. Don't use for read-only scoring, comparing,
-  or auditing existing skills (use skill-audit), or for general project docs
-  and always-on rules.
+  Drafts, scaffolds, extracts, or refactors Agent Skills (SKILL.md and bundled
+  resources) grounded in real workflows, execution traces, and project
+  artifacts. Use when creating a new skill, turning a completed task or runbook
+  into a reusable skill, scaffolding a skill bundle, or rewriting a skill after
+  an audit. Don't use for read-only scoring, comparing, or auditing existing
+  skills (use skill-audit), or for general project docs and always-on rules.
 ---
 
 # Skill Craft
@@ -36,10 +36,18 @@ Build focused, context-efficient Agent Skills grounded in real expertise rather 
      - **Progressive disclosure (`references/`)** — only when `SKILL.md` grows past ~300–500 lines or holds conditional bulk; always state the exact condition for loading each file (*"Read `references/<topic>.md` when..."*, never *"see `references/`"*).
      - **Bundled scripts (`scripts/`)** — only when agents repeatedly reinvent deterministic or fragile logic; keep scripts non-interactive, minimal-dependency, with `--help`, clear errors, and structured output.
 
-4. **Refine from real execution**
+4. **Scaffold & self-audit deterministically (optional helper)**
+   - When scaffolding a skill directory, generating non-interactive script skeletons, exporting a `.zip` bundle, or verifying a draft against the 7-dimension rubric before saving, run [scripts/build_skill.py](scripts/build_skill.py):
+     ```bash
+     python3 scripts/build_skill.py --archetype lean --dry-run --strict
+     python3 scripts/build_skill.py --from-spec spec.json --output-dir <dir> --strict
+     ```
+   - Skip the script for quick single-file edits where writing `SKILL.md` directly is faster.
+
+5. **Refine from real execution & install**
    - Test the draft on real tasks and read the **agent execution traces**, not just final outputs.
    - Cut instructions that caused detours or false steps; fold every manual correction into `## Gotchas`.
-   - For a structured read-only review before finalizing, switch to `skill-audit`.
+   - For a structured read-only review before finalizing, switch to `skill-audit`, then save with `save_skill` / `update_skill` when the user wants it active across conversations.
 
 ## Gotchas
 
