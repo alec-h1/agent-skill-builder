@@ -1,0 +1,2266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none';" />
+  <title>Agent Skill Builder — Craft Lean, Audit-Ready SKILL.md Bundles</title>
+  <meta name="description" content="Build focused, context-efficient Agent Skills (SKILL.md + optional references/scripts/assets) with live Best Practices guardrails and 1-click ZIP export — 100% locally in your browser." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Agent Skill Builder" />
+  <meta property="og:description" content="Craft lean, audit-ready SKILL.md bundles with live 7-dimension Best Practices guardrails — instant browser GUI + zero-dependency Python CLI." />
+  <meta property="og:url" content="https://alec-h1.github.io/agent-skill-builder/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Agent Skill Builder" />
+  <meta name="twitter:description" content="Craft lean, audit-ready SKILL.md bundles with live Best Practices guardrails — 100% client-side, zero CLI required." />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f8f8fa;
+      --card: #ffffff;
+      --content: #f2f2f5;
+      --border: #d4d4d8;
+      --card-border: #e4e4e7;
+      --fg: #18181b;
+      --muted: #52525b;
+      --code: #92400e;
+      --primary: #b45309;
+      --primary-fg: #ffffff;
+      --secondary: #ededf0;
+      --secondary-fg: #18181b;
+      --link: #b45309;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #dc2626;
+      --shadow: 0 1px 2px rgba(9, 9, 11, 0.05);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #09090b;
+        --card: #141418;
+        --content: #0d0d11;
+        --border: #27272a;
+        --card-border: #1f1f23;
+        --fg: #f4f4f5;
+        --muted: #a1a1aa;
+        --code: #fcd34d;
+        --primary: #d97706;
+        --primary-fg: #ffffff;
+        --secondary: #202026;
+        --secondary-fg: #f4f4f5;
+        --link: #fbbf24;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #f87171;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #09090b;
+      --card: #141418;
+      --content: #0d0d11;
+      --border: #27272a;
+      --card-border: #1f1f23;
+      --fg: #f4f4f5;
+      --muted: #a1a1aa;
+      --code: #fcd34d;
+      --primary: #d97706;
+      --primary-fg: #ffffff;
+      --secondary: #202026;
+      --secondary-fg: #f4f4f5;
+      --link: #fbbf24;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #f87171;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre, textarea.code-editor, .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    code { color: var(--code); font-size: 12px; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+
+    .container { max-width: 1280px; margin: 0 auto; padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+    @media (min-width: 640px) { .container { padding: 24px; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .header { flex-direction: row; align-items: center; justify-content: space-between; }
+    }
+    .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    h1 { margin: 0; font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
+    h2 { margin: 0; font-size: 13px; font-weight: 650; }
+    .subtitle { margin: 4px 0 0; font-size: 12px; color: var(--muted); }
+    .muted { color: var(--muted); font-size: 12px; }
+
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+      text-decoration: none;
+    }
+    .btn:hover { opacity: 0.88; }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+    .btn-ghost { background: var(--content); color: var(--muted); }
+    .btn-ghost:hover { color: var(--fg); }
+    .btn-sm { padding: 4px 9px; border-radius: 6px; }
+    .btn-danger { color: var(--error); border-color: color-mix(in srgb, var(--error) 35%, var(--border)); }
+
+    select.input, input.input, textarea.input {
+      width: 100%;
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      color: var(--fg);
+      outline: none;
+    }
+    select.input.auto-w, input.input.auto-w { width: auto; }
+    textarea.input { resize: vertical; line-height: 1.5; }
+    select.input:focus, input.input:focus, textarea.input:focus, textarea.code-editor:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 20%, transparent);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 2px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    /* Tabs */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .tabs-left { display: flex; gap: 4px; }
+    .tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--fg); }
+    .tab-btn.active { color: var(--fg); border-bottom-color: var(--primary); }
+    .tab-badge {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      font-variant-numeric: tabular-nums;
+      font-size: 12px;
+    }
+    .tabs-right { display: none; gap: 8px; padding-bottom: 6px; }
+    @media (min-width: 640px) { .tabs-right { display: flex; } }
+
+    .hidden { display: none !important; }
+    .section { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+    /* Metrics Grid */
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 1024px) {
+      .metrics-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .metric-card { padding: 12px 14px; }
+    .metric-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); gap: 8px; }
+    .metric-val { font-variant-numeric: tabular-nums; color: var(--fg); font-weight: 600; }
+    .bar-track {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .bar-fill { height: 100%; border-radius: 999px; transition: width 0.2s ease; }
+
+    /* Main Split */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 1024px) {
+      .split-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); }
+      .split-grid.even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+
+    .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+
+    /* Form Controls */
+    .field-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    @media (min-width: 640px) {
+      .field-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .field-hint { font-size: 11px; color: var(--muted); font-weight: 400; }
+
+    .toggle-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .toggle-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--content);
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggle-chip input { margin: 0; accent-color: var(--primary); }
+    .toggle-chip.active {
+      border-color: var(--primary);
+      background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    }
+
+    /* Repeatable Cards (Steps, Gotchas, Bundled Files) */
+    .item-list { display: flex; flex-direction: column; gap: 8px; }
+    .item-card {
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .item-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .item-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .item-controls { display: flex; gap: 4px; }
+    .icon-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .icon-btn:hover { color: var(--fg); border-color: var(--primary); }
+    .icon-btn.del:hover { color: var(--error); border-color: var(--error); }
+
+    .add-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; margin-bottom: 10px; }
+    .add-row-full { grid-column: 1 / -1; display: flex; gap: 8px; }
+
+    /* File Preview Tabs */
+    .file-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .file-tab {
+      font-size: 12px;
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .file-tab.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    pre.code-preview, pre.export-box {
+      margin: 0;
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      max-height: 440px;
+      overflow-y: auto;
+    }
+    textarea.code-editor {
+      width: 100%;
+      min-height: 180px;
+      padding: 10px 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      resize: vertical;
+      tab-size: 2;
+      outline: none;
+    }
+
+    .filter-group { display: flex; gap: 4px; flex-wrap: wrap; }
+    .filter-btn {
+      font-size: 12px;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--card-border);
+      background: var(--content);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      border-color: var(--primary);
+    }
+
+    .findings-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; padding-right: 2px; }
+    .finding {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .finding-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .finding p { margin: 0; }
+
+    .rubric-row {
+      padding: 8px 0;
+      border-top: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 6px; font-size: 12px; color: var(--muted); }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
+    .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+
+    .tree-box {
+      padding: 12px;
+      border-radius: 8px;
+      background: var(--content);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      line-height: 1.7;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .principles-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .principles-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .principle-card {
+      padding: 14px;
+      border-radius: 10px;
+      background: var(--content);
+      border: 1px solid var(--card-border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .demo-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+      background: color-mix(in srgb, var(--primary) 8%, var(--card));
+      font-size: 12px;
+      color: var(--fg);
+    }
+
+    .drop-active { outline: 2px dashed var(--primary); outline-offset: -4px; }
+
+    .mobile-actions { display: flex; gap: 8px; }
+    .mobile-actions .btn { flex: 1; padding: 9px 12px; }
+    @media (min-width: 640px) { .mobile-actions { display: none; } }
+
+    .toast {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 8px 14px;
+      border-radius: 8px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+      z-index: 100;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      padding: 4px 0 12px;
+    }
+    footer a { color: var(--link); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container" id="appRoot">
+
+    <!-- Header -->
+    <header class="card header">
+      <div style="display:flex;align-items:flex-start;gap:12px;">
+        <svg width="36" height="36" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink:0;margin-top:2px;">
+          <defs>
+            <linearGradient id="hdr-bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#18181b"/>
+              <stop offset="100%" stop-color="#09090b"/>
+            </linearGradient>
+            <linearGradient id="hdr-amber" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#b45309"/>
+            </linearGradient>
+          </defs>
+          <rect width="64" height="64" rx="14" fill="url(#hdr-bg)"/>
+          <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#d97706" stroke-opacity="0.5" stroke-width="2"/>
+          <path d="M32 9L51 20v24L32 55 13 44V20L32 9z" fill="url(#hdr-amber)"/>
+          <path d="M32 9l19 11v24L32 55V9z" fill="#09090b" fill-opacity="0.28"/>
+          <path d="M32 14.5L46 22.6v18.8L32 49.5 18 41.4V22.6L32 14.5z" fill="#09090b"/>
+          <path d="M24 27h16M24 34h10" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+          <path d="M38 31v10M33 36h10" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <div class="title-row">
+            <h1>Agent Skill Builder</h1>
+            <span id="headerReadiness" class="pill">Ship Ready</span>
+          </div>
+          <p class="subtitle">
+            Craft lean, audit-ready <code>SKILL.md</code> bundles with live Best Practices guardrails — runs 100% locally in your browser.
+          </p>
+        </div>
+      </div>
+      <div class="actions" style="flex-shrink:0;">
+        <button id="downloadZipTopBtn" class="btn btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download .zip
+        </button>
+        <label class="btn" title="Import an existing SKILL.md or skill folder to refactor">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Import Skill
+          <input id="importInput" type="file" accept=".md,.json,.py,.sh,.js,.mjs,.ts,.txt,.yaml,.yml" multiple class="hidden" />
+        </label>
+        <select id="archetypeSelect" aria-label="Load archetype blueprint" class="input auto-w">
+          <option value="">Load archetype...</option>
+          <option value="lean">Archetype: Lean Procedure</option>
+          <option value="validated">Archetype: Plan-Validate-Execute</option>
+          <option value="progressive">Archetype: Progressive Disclosure</option>
+          <option value="scripted">Archetype: Deterministic Script</option>
+          <option value="blank">Start Blank (Minimal)</option>
+        </select>
+        <button id="themeToggleBtn" class="btn btn-ghost" title="Toggle light/dark theme">Theme</button>
+      </div>
+    </header>
+
+    <!-- Archetype Banner -->
+    <div id="demoBanner" class="demo-banner">
+      <span>
+        <strong>Blueprint loaded:</strong> Editing <code id="demoArchetypeName">sql-migration-check</code>. Customize the fields below, import an existing <code>SKILL.md</code> / <code>skill-spec.json</code>, or start blank.
+      </span>
+      <div class="actions">
+        <button id="startBlankBannerBtn" class="btn btn-sm">Start Blank</button>
+        <button id="dismissDemoBtn" class="btn btn-sm btn-ghost">Dismiss</button>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <nav class="tabs-bar">
+      <div class="tabs-left">
+        <button data-tab="studio" class="tab-btn active">Skill Studio</button>
+        <button data-tab="export" class="tab-btn">Bundle, CLI &amp; Spec <span id="filesCountBadge" class="tab-badge">1</span></button>
+        <button data-tab="principles" class="tab-btn">Craft Principles <span id="principlesPassBadge" class="tab-badge">6/6</span></button>
+      </div>
+      <div class="tabs-right">
+        <button id="copySkillTopBtn" class="btn btn-sm">Copy SKILL.md</button>
+        <button id="copyCraftPromptTopBtn" class="btn btn-sm btn-ghost">Copy /skill-craft Prompt</button>
+      </div>
+    </nav>
+
+    <!-- TAB 1: STUDIO -->
+    <section id="tab-studio" class="section">
+      <!-- Live Guardrail Metrics -->
+      <div class="metrics-grid">
+        <div class="card metric-card">
+          <div class="metric-top">
+            <span>Line Budget</span>
+            <span id="lineCountLabel" class="mono metric-val">0 / 500</span>
+          </div>
+          <div class="bar-track"><div id="lineBar" class="bar-fill" style="width:0%;background:var(--success);"></div></div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-top">
+            <span>Est. Tokens</span>
+            <span id="tokenCountLabel" class="mono metric-val">~0 / 5,000</span>
+          </div>
+          <div class="bar-track"><div id="tokenBar" class="bar-fill" style="width:0%;background:var(--success);"></div></div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-top"><span>Live Guardrails</span></div>
+          <div class="mono" style="margin-top:6px;display:flex;gap:12px;font-size:12px;font-variant-numeric:tabular-nums;">
+            <span style="color:var(--error);font-weight:650;"><span id="errCount">0</span> err</span>
+            <span style="color:var(--warning);font-weight:650;"><span id="warnCount">0</span> warn</span>
+            <span style="color:var(--muted);"><span id="infoCount">0</span> info</span>
+          </div>
+        </div>
+        <div class="card metric-card">
+          <div class="metric-top"><span>Bundled Files</span></div>
+          <div class="mono" style="margin-top:6px;display:flex;justify-content:space-between;font-size:12px;font-variant-numeric:tabular-nums;">
+            <span id="bundledCountLabel" style="font-weight:650;">0 files</span>
+            <span id="orphanCountLabel" style="color:var(--success);">0 orphaned</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Studio Split -->
+      <div class="split-grid">
+        <!-- LEFT: Guided Authoring Form -->
+        <div class="col">
+          <!-- 1. Identity & Routing Contract -->
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2>1. Identity &amp; Routing Contract</h2>
+                <p class="muted" style="margin:2px 0 0;">Sharp trigger metadata prevents silent activation failures and sibling skill collisions.</p>
+              </div>
+              <span id="yamlSafetyPill" class="pill" style="color:var(--success);border-color:var(--success);background:color-mix(in srgb, var(--success) 10%, transparent);">YAML Safe</span>
+            </div>
+
+            <div class="field-grid two">
+              <div class="field">
+                <label for="skillNameInput">
+                  Skill Name (folder &amp; frontmatter)
+                  <span id="normalizedNameHint" class="field-hint mono"></span>
+                </label>
+                <input id="skillNameInput" type="text" class="input mono" placeholder="e.g. sql-migration-check" />
+              </div>
+              <div class="field">
+                <label for="skillTitleInput">
+                  Heading Title
+                  <span class="field-hint">H1 in SKILL.md</span>
+                </label>
+                <input id="skillTitleInput" type="text" class="input" placeholder="e.g. SQL Migration Check" />
+              </div>
+            </div>
+
+            <div class="field-grid" style="margin-top:10px;">
+              <div class="field">
+                <label for="summaryInput">
+                  What this skill does
+                  <span class="field-hint">Concrete capability in 1 crisp sentence</span>
+                </label>
+                <input id="summaryInput" type="text" class="input" placeholder="Reviews SQL schema migration files for lock hazards and missing rollbacks." />
+              </div>
+              <div class="field">
+                <label for="triggerWhenInput">
+                  <span>When to trigger (<code>Use when...</code>)</span>
+                  <span class="field-hint">Phrases users actually type</span>
+                </label>
+                <input id="triggerWhenInput" type="text" class="input" placeholder="Use when reviewing, auditing, or approving SQL migration files before deployment." />
+              </div>
+              <div class="field">
+                <label for="triggerDontInput">
+                  <span>Negative boundary (<code>Don't use for...</code>)</span>
+                  <span class="field-hint">Prevents overlap with sibling skills</span>
+                </label>
+                <input id="triggerDontInput" type="text" class="input" placeholder="Don't use for writing application queries or provisioning new databases." />
+              </div>
+              <div class="field">
+                <label for="purposeInput">
+                  Lead Directive
+                  <span class="field-hint">1–2 lines; skip textbook intros ("What is...")</span>
+                </label>
+                <textarea id="purposeInput" rows="2" class="input" placeholder="State the core operating rule or concrete constraint up front."></textarea>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Workflow & Opt-In Patterns -->
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2>2. Workflow &amp; Calibrated Control</h2>
+                <p class="muted" style="margin:2px 0 0;">Match specificity to task fragility. Keep each step scannable (&lt;80 words) — lift hard invariants to Gotchas.</p>
+              </div>
+              <button id="addStepBtn" class="btn btn-sm">+ Add Step</button>
+            </div>
+
+            <div class="field-grid two" style="margin-bottom:10px;">
+              <div class="field">
+                <label for="controlModeSelect">Control Calibration</label>
+                <select id="controlModeSelect" class="input">
+                  <option value="calibrated">Calibrated — Prescriptive on fragile steps, flexible elsewhere</option>
+                  <option value="prescriptive">Prescriptive — Exact commands &amp; gates (irreversible/fragile)</option>
+                  <option value="flexible">Flexible — Explain why &amp; default approach, allow judgment</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Opt-In Patterns (only toggle what prevents a real failure)</label>
+                <div class="toggle-row">
+                  <label class="toggle-chip" id="chipChecklist"><input id="toggleChecklist" type="checkbox" /> Checklist</label>
+                  <label class="toggle-chip" id="chipValidation"><input id="toggleValidation" type="checkbox" /> Validation Loop</label>
+                  <label class="toggle-chip" id="chipTemplate"><input id="toggleTemplate" type="checkbox" /> Output Template</label>
+                </div>
+              </div>
+            </div>
+
+            <div id="stepsList" class="item-list"></div>
+          </div>
+
+          <!-- 2b. Opt-in Validation Loop -->
+          <div id="validationCard" class="card hidden">
+            <div class="panel-head">
+              <div>
+                <h2>Verification / Validation Loop</h2>
+                <p class="muted" style="margin:2px 0 0;">Defend against silent failures on mutations or strict outputs.</p>
+              </div>
+              <select id="validationModeSelect" class="input auto-w" aria-label="Validation mode">
+                <option value="validate">Standard Verification Loop</option>
+                <option value="plan-validate-execute">Plan-Validate-Execute Gate</option>
+              </select>
+            </div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="validateCmdInput">Validator Command (non-interactive)</label>
+                <input id="validateCmdInput" type="text" class="input mono" placeholder="e.g. python3 scripts/validate.py target/ --json" />
+              </div>
+              <div class="field">
+                <label for="validateCriteriaInput">Concrete Pass Criteria</label>
+                <input id="validateCriteriaInput" type="text" class="input" placeholder="Exit code 0, zero schema errors, and backups verified before reporting completion." />
+              </div>
+            </div>
+          </div>
+
+          <!-- 2c. Opt-in Output Template -->
+          <div id="templateCard" class="card hidden">
+            <div class="panel-head">
+              <div>
+                <h2>Output Template</h2>
+                <p class="muted" style="margin:2px 0 0;">Include only when format consistency matters (otherwise keep it off).</p>
+              </div>
+              <select id="templateLangSelect" class="input auto-w" aria-label="Template language">
+                <option value="markdown">markdown</option>
+                <option value="json">json</option>
+                <option value="yaml">yaml</option>
+                <option value="text">text</option>
+              </select>
+            </div>
+            <textarea id="templateContentInput" rows="4" class="code-editor" spellcheck="false" placeholder="| Column | Value |\n| :--- | :--- |\n| ... | ... |"></textarea>
+          </div>
+
+          <!-- 3. Gotchas -->
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2>3. Failure-Mode Defenses (<code>## Gotchas</code>)</h2>
+                <p class="muted" style="margin:2px 0 0;">Highest-signal section: capture concrete, counter-intuitive traps an agent would hit without this skill.</p>
+              </div>
+              <button id="addGotchaBtn" class="btn btn-sm">+ Add Gotcha</button>
+            </div>
+            <div id="gotchasList" class="item-list"></div>
+          </div>
+
+          <!-- 4. Opt-in Bundled Resources -->
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2>4. Bundled Resources (Opt-In Progressive Disclosure)</h2>
+                <p class="muted" style="margin:2px 0 0;">Lean single-file skills (&le;300 lines) score <strong>N/A</strong> cleanly. Every file added here is auto-linked with its exact load trigger — <strong>zero orphans</strong>.</p>
+              </div>
+            </div>
+
+            <div class="add-row">
+              <select id="newFileDir" class="input mono auto-w" aria-label="Resource directory">
+                <option value="references/">references/</option>
+                <option value="scripts/">scripts/</option>
+                <option value="assets/">assets/</option>
+              </select>
+              <input id="newFileName" type="text" class="input mono" placeholder="e.g. error-codes.md or verify.py" />
+              <div class="add-row-full">
+                <input id="newFileTrigger" type="text" class="input" placeholder="Exact load trigger: e.g. Read references/error-codes.md when HTTP 4xx/5xx occurs." />
+                <button id="addBundledBtn" class="btn">+ Add File</button>
+              </div>
+            </div>
+            <div id="bundledEditorList" class="item-list"></div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Live Preview & Live Auditor Guardrails -->
+        <div class="col">
+          <!-- Live Generated Files Preview -->
+          <div class="card">
+            <div class="panel-head">
+              <h2>Live Generated Bundle</h2>
+              <div class="actions">
+                <button id="copyActiveFileBtn" class="btn btn-sm">Copy File</button>
+                <button id="downloadSkillMdBtn" class="btn btn-sm">SKILL.md</button>
+                <button id="downloadZipInlineBtn" class="btn btn-sm btn-primary">.zip</button>
+              </div>
+            </div>
+            <div id="previewFileTabs" class="file-tabs"></div>
+            <pre id="livePreviewCode" class="code-preview"></pre>
+          </div>
+
+          <!-- Live Auditor Findings -->
+          <div class="card">
+            <div class="panel-head">
+              <h2>Live Auditor Guardrails</h2>
+              <div class="filter-group">
+                <button data-filter="all" class="filter-btn active">All</button>
+                <button data-filter="error" class="filter-btn">Errors</button>
+                <button data-filter="warning" class="filter-btn">Warnings</button>
+                <button data-filter="info" class="filter-btn">Info</button>
+              </div>
+            </div>
+            <div id="findingsList" class="findings-list"></div>
+          </div>
+
+          <!-- Live 7-Dimension Rubric -->
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2>Live 7-Dimension Best Practices Rubric</h2>
+                <p class="muted" style="margin:2px 0 0;">Computed in real time using the exact Agent Skill Auditor criteria.</p>
+              </div>
+            </div>
+            <div id="rubricChart" style="margin-bottom:8px;"></div>
+            <div id="rubricRows"></div>
+          </div>
+
+          <div class="mobile-actions">
+            <button id="copySkillMobileBtn" class="btn">Copy SKILL.md</button>
+            <button id="downloadZipMobileBtn" class="btn btn-primary">Download .zip</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EXPORT & CLI -->
+    <section id="tab-export" class="section hidden">
+      <div class="split-grid even">
+        <div class="col">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:15px;">Skill Bundle &amp; Directory Tree</h2>
+                <p class="muted" style="margin:2px 0 0;">Unzip directly into <code>.agents/skills/</code> or your agent's skills directory.</p>
+              </div>
+              <div class="actions">
+                <button id="exportZipBtn" class="btn btn-sm btn-primary">Download .zip</button>
+                <button id="exportMdBtn" class="btn btn-sm">SKILL.md</button>
+                <button id="exportSpecBtn" class="btn btn-sm">skill-spec.json</button>
+              </div>
+            </div>
+            <div id="bundleTree" class="tree-box mono"></div>
+            <div style="margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;">
+              <span class="muted">Want a second opinion or side-by-side comparison?</span>
+              <a class="btn btn-sm" href="https://alec-h1.github.io/agent-skill-auditor/" target="_blank" rel="noopener noreferrer">Open Agent Skill Auditor ↗</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:15px;">Reproducible Python CLI Command</h2>
+                <p class="muted" style="margin:2px 0 0;">Run with <code>skill_builder.py</code> (zero dependencies, Python 3.9+).</p>
+              </div>
+              <button id="copyCliBtn" class="btn btn-sm btn-primary">Copy CLI</button>
+            </div>
+            <pre id="cliCommandPreview" class="export-box"></pre>
+          </div>
+        </div>
+
+        <div class="col">
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:15px;">Ready-to-Paste <code>/skill-craft</code> Synthesis Prompt</h2>
+                <p class="muted" style="margin:2px 0 0;">Hand this draft to an agent to ground it in real repo traces, commands, and edge cases.</p>
+              </div>
+              <button id="copyCraftPromptBtn" class="btn btn-sm btn-primary">Copy Prompt</button>
+            </div>
+            <pre id="craftPromptPreview" class="export-box"></pre>
+          </div>
+
+          <div class="card">
+            <div class="panel-head">
+              <div>
+                <h2 style="font-size:15px;">Portable JSON Spec (<code>skill-spec.json</code>)</h2>
+                <p class="muted" style="margin:2px 0 0;">Edit or paste a spec below and click Apply to load it into the Studio.</p>
+              </div>
+              <div class="actions">
+                <button id="applyJsonSpecBtn" class="btn btn-sm">Apply JSON</button>
+                <button id="copyJsonSpecBtn" class="btn btn-sm btn-primary">Copy JSON</button>
+              </div>
+            </div>
+            <textarea id="jsonSpecEditor" class="code-editor" spellcheck="false" style="min-height:240px;"></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CRAFT PRINCIPLES -->
+    <section id="tab-principles" class="section hidden">
+      <div class="card">
+        <div class="panel-head">
+          <div>
+            <h2 style="font-size:15px;">Principles Built Into This Studio</h2>
+            <p class="muted" style="margin:2px 0 0;">Every guardrail below reflects lessons distilled from Agent Skill Auditor and <code>skill-craft</code> — evaluated live against your current draft.</p>
+          </div>
+        </div>
+        <div id="principlesGrid" class="principles-grid"></div>
+      </div>
+    </section>
+
+    <footer>
+      Grounded in <a href="https://agentskills.io/skill-creation/best-practices" target="_blank" rel="noopener noreferrer">Agent Skills Best Practices</a> ·
+      Companion to <a href="https://alec-h1.github.io/agent-skill-auditor/" target="_blank" rel="noopener noreferrer">Agent Skill Auditor</a> ·
+      <a href="https://github.com/alec-h1/agent-skill-builder" target="_blank" rel="noopener noreferrer">Source &amp; Python CLI on GitHub</a> ·
+      Zero network calls — your files never leave your browser. · &copy; 2026 alec-h1. All Rights Reserved.
+    </footer>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script>
+    const ARCHETYPES = {
+      lean: {
+        name: 'sql-migration-check',
+        title: 'SQL Migration Check',
+        summary: 'Reviews SQL schema migration files for lock hazards, missing rollbacks, and soft-delete filter regressions.',
+        trigger_when: 'Use when reviewing, auditing, or approving SQL migration files before deployment.',
+        trigger_dont: "Don't use for writing application queries or provisioning new databases.",
+        purpose: 'Inspect SQL migration diffs for production safety before merging. Keep feedback grounded in exact statements and table sizes.',
+        control_mode: 'calibrated',
+        include_checklist: false,
+        steps: [
+          { title: 'Inspect the migration diff and target table metadata', detail: 'Read the migration file and confirm whether affected tables exceed 1M rows or serve live traffic.' },
+          { title: 'Check for blocking DDL and unsafe defaults', detail: 'Flag `ALTER TABLE ... ADD COLUMN ... NOT NULL` without a default, unindexed foreign keys, or non-concurrent index creation on PostgreSQL.' },
+          { title: 'Verify rollback path and validation query', detail: 'Confirm a reversible `DOWN` migration (or explicit expand-contract note) exists and run `sqlfluff lint` or the repo dry-run validator before approval.' },
+        ],
+        validation_loop: { enabled: false, mode: 'validate', command: '', criteria: '' },
+        output_template: { enabled: false, language: 'markdown', content: '' },
+        gotchas: [
+          { title: 'CREATE INDEX locks writes by default', detail: 'On PostgreSQL, require `CREATE INDEX CONCURRENTLY` outside an explicit transaction block (`-- no-transaction`).' },
+          { title: 'Soft-deleted rows skew unique constraints', detail: 'When a table has `deleted_at`, scope unique indexes with `WHERE deleted_at IS NULL` so re-created records do not collide.' },
+        ],
+        bundled_files: [],
+      },
+      validated: {
+        name: 'config-batch-migrator',
+        title: 'Config Batch Migrator',
+        summary: 'Migrates legacy service YAML config files to schema v2 using a strict plan-validate-execute loop with automatic backups.',
+        trigger_when: 'Use when bulk-migrating service config files across repositories or upgrading config schema v1 to v2.',
+        trigger_dont: "Don't use for editing a single live secret or debugging runtime environment variables.",
+        purpose: 'Migrate legacy configuration files safely without partial writes or silent key loss. Never mutate files until the generated plan passes validation.',
+        control_mode: 'prescriptive',
+        include_checklist: true,
+        steps: [
+          { title: 'Discover legacy v1 config files', detail: 'List every `service.yaml` with `schema_version: 1` (or missing `schema_version`) and skip files already at `schema_version: 2`.' },
+          { title: 'Generate a dry-run migration plan', detail: 'Produce a structured mapping of source path, renamed keys, deprecated fields dropped, and target path before touching disk.' },
+          { title: 'Archive originals and apply v2 output', detail: 'Copy each original file to `<file>.v1.bak`, write the v2 config, and verify every migrated file parses cleanly.' },
+        ],
+        validation_loop: {
+          enabled: true,
+          mode: 'plan-validate-execute',
+          command: 'python3 -m json.tool migration-plan.json && yamllint -s config/',
+          criteria: 'Zero unmapped custom keys, zero YAML syntax errors, and every v1 file has a `.v1.bak` backup before reporting completion.',
+        },
+        output_template: {
+          enabled: true,
+          language: 'markdown',
+          content: '| File | Action | Dropped Keys | Backup |\n| :--- | :--- | :--- | :--- |\n| `config/api.yaml` | Migrated v1 -> v2 | none | `config/api.yaml.v1.bak` |',
+        },
+        gotchas: [
+          { title: 'Never overwrite an already-migrated file', detail: 'Check `schema_version` first; running the v1->v2 rename map twice corrupts nested `timeout_ms` keys.' },
+          { title: 'Preserve custom comment annotations', detail: 'If a file contains `# owner:` headers, carry them into the top of the v2 file so CODEOWNERS automation stays intact.' },
+        ],
+        bundled_files: [],
+      },
+      progressive: {
+        name: 'webhook-incident-triage',
+        title: 'Webhook Incident Triage',
+        summary: 'Diagnoses failing outbound webhook deliveries, signature mismatches, and retry storms using targeted diagnostic playbooks.',
+        trigger_when: 'Use when investigating failed webhooks, HTTP 4xx/5xx delivery spikes, HMAC signature errors, or retry queue backlogs.',
+        trigger_dont: "Don't use for designing new webhook payload schemas or onboarding new partner endpoints.",
+        purpose: 'Isolate the root cause of webhook delivery failures quickly without loading unrelated partner documentation into context.',
+        control_mode: 'calibrated',
+        include_checklist: false,
+        steps: [
+          { title: 'Classify the failure signature', detail: 'Inspect the latest 20 failed delivery events and group them by HTTP status code, timeout class, or TLS/DNS error.' },
+          { title: 'Load only the matching diagnostic reference', detail: 'Follow the conditional reference triggers below instead of reading every playbook up front.' },
+          { title: 'Verify recovery on a single canary replay', detail: 'Replay one failed event ID and confirm HTTP 2xx plus idempotent downstream state before re-enabling bulk retries.' },
+        ],
+        validation_loop: {
+          enabled: true,
+          mode: 'validate',
+          command: "curl -sS -o /dev/null -w '%{http_code}\\n' <canary-replay-endpoint>",
+          criteria: 'Canary replay returns HTTP 200-204 within 3s and does not create duplicate downstream records.',
+        },
+        output_template: { enabled: false, language: 'markdown', content: '' },
+        gotchas: [
+          { title: 'Re-serialized JSON breaks HMAC signatures', detail: 'Always verify signatures against the raw request body bytes, never a re-encoded JSON dictionary.' },
+          { title: 'Check clock skew before rotating secrets', detail: 'Endpoints reject valid signatures when timestamp headers drift past 300 seconds; verify NTP sync first.' },
+        ],
+        bundled_files: [
+          {
+            path: 'references/signature-debugging.md',
+            load_when: 'Read `references/signature-debugging.md` when deliveries fail with HTTP 401/403 or HMAC mismatch errors.',
+            content: '# Webhook Signature Debugging\n\nLoad only when investigating HTTP 401/403 or HMAC verification failures.\n\n## Checks\n1. Confirm header name (`X-Webhook-Signature-256`) and prefix (`sha256=`).\n2. Compare raw payload byte length and UTF-8 encoding before hashing.\n3. Verify whether a dual-secret rotation window is active and test both current and previous keys.\n',
+          },
+          {
+            path: 'references/retry-backoff.md',
+            load_when: 'Read `references/retry-backoff.md` when deliveries fail with HTTP 429/5xx or queue depth is growing.',
+            content: '# Retry & Backoff Diagnostics\n\nLoad only when triaging HTTP 429 rate limits, 5xx spikes, or dead-letter queue growth.\n\n## Checks\n1. Respect `Retry-After` headers before scheduling exponential backoff.\n2. Cap concurrent partner deliveries to avoid thundering-herd retries after an outage.\n3. Replay dead-letter batches in chunks of 50 with a 5-second pause between chunks.\n',
+          },
+        ],
+      },
+      scripted: {
+        name: 'release-changelog-gate',
+        title: 'Release Changelog Gate',
+        summary: 'Validates CHANGELOG.md formatting, SemVer bump alignment, and unreleased entries before tagging a release.',
+        trigger_when: 'Use when preparing a release, verifying CHANGELOG.md entries, or checking version bumps before creating a git tag.',
+        trigger_dont: "Don't use for writing marketing announcements or triaging bug issues.",
+        purpose: 'Run deterministic changelog verification before cutting a release tag so malformed headings or empty sections never ship.',
+        control_mode: 'prescriptive',
+        include_checklist: false,
+        steps: [
+          { title: 'Run the deterministic changelog validator', detail: 'Execute `python3 scripts/verify_changelog.py CHANGELOG.md --json` and inspect all reported defects.' },
+          { title: 'Apply release policy rules if version classification is ambiguous', detail: 'Check breaking-change and deprecation rules only when deciding between minor and major SemVer bumps.' },
+          { title: 'Re-run validation after fixes', detail: 'Confirm the validator exits `0` with zero errors before proposing the git tag command.' },
+        ],
+        validation_loop: {
+          enabled: true,
+          mode: 'validate',
+          command: 'python3 scripts/verify_changelog.py CHANGELOG.md --json',
+          criteria: 'Exit code is 0, target version heading exists with ISO date `YYYY-MM-DD`, and at least one bullet is listed under the version.',
+        },
+        output_template: { enabled: false, language: 'markdown', content: '' },
+        gotchas: [
+          { title: 'Avoid date-locale ambiguity', detail: 'Always use ISO-8601 `YYYY-MM-DD` dates in release headings; `MM/DD/YYYY` breaks release parsers.' },
+          { title: 'Keep the script non-interactive', detail: 'Pass file paths and flags explicitly; never invoke prompts in CI or agent shells.' },
+        ],
+        bundled_files: [
+          {
+            path: 'scripts/verify_changelog.py',
+            load_when: 'Run `python3 scripts/verify_changelog.py <path> --json` in Step 1 and Step 3 to validate changelog structure deterministically.',
+            content: '#!/usr/bin/env python3\n"""Non-interactive CHANGELOG.md validator (stdlib only)."""\n\nimport argparse\nimport json\nimport re\nimport sys\nfrom pathlib import Path\n\nVERSION_RE = re.compile(r"^##\\s+\\[?v?(\\d+\\.\\d+\\.\\d+)\\]?\\s+-\\s+(\\d{4}-\\d{2}-\\d{2})\\s*$", re.MULTILINE)\n\n\ndef validate(path: Path) -> dict:\n    if not path.is_file():\n        return {"ok": False, "errors": [f"File not found: {path}"], "versions": []}\n    text = path.read_text(encoding="utf-8")\n    matches = VERSION_RE.findall(text)\n    errors = []\n    if not matches:\n        errors.append("No SemVer release heading found (expected: ## [X.Y.Z] - YYYY-MM-DD).")\n    return {"ok": len(errors) == 0, "errors": errors, "versions": [m[0] for m in matches]}\n\n\ndef main() -> int:\n    parser = argparse.ArgumentParser(description="Validate CHANGELOG.md headings and ISO dates.")\n    parser.add_argument("changelog", help="Path to CHANGELOG.md")\n    parser.add_argument("--json", action="store_true", help="Emit structured JSON output")\n    args = parser.parse_args()\n    res = validate(Path(args.changelog))\n    if args.json:\n        print(json.dumps(res, indent=2))\n    else:\n        status = "PASS" if res["ok"] else "FAIL"\n        print(f"[{status}] versions={len(res[\'versions\'])} errors={len(res[\'errors\'])}")\n        for err in res["errors"]:\n            print(f"  - {err}", file=sys.stderr)\n    return 0 if res["ok"] else 1\n\n\nif __name__ == "__main__":\n    sys.exit(main())\n',
+          },
+          {
+            path: 'references/release-policy.md',
+            load_when: 'Read `references/release-policy.md` when deciding whether a change requires a minor vs. major SemVer bump.',
+            content: '# Release SemVer Policy\n\nLoad only when classifying ambiguous breaking vs. additive changes.\n\n- **MAJOR:** Removed CLI flags, renamed JSON keys, or altered exit codes.\n- **MINOR:** New optional flags, new subcommands, or new additive JSON fields.\n- **PATCH:** Bug fixes and documentation updates with unchanged contracts.\n',
+          },
+        ],
+      },
+      blank: {
+        name: 'my-new-skill',
+        title: 'My New Skill',
+        summary: '',
+        trigger_when: '',
+        trigger_dont: '',
+        purpose: '',
+        control_mode: 'calibrated',
+        include_checklist: false,
+        steps: [
+          { title: 'Inspect inputs and verify prerequisites', detail: '' },
+        ],
+        validation_loop: { enabled: false, mode: 'validate', command: '', criteria: '' },
+        output_template: { enabled: false, language: 'markdown', content: '' },
+        gotchas: [
+          { title: '', detail: '' },
+        ],
+        bundled_files: [],
+      },
+    };
+
+    const DIMENSIONS = [
+      { key: 'trigger_description', label: 'Trigger & description', hint: 'What it does, natural user phrasings, negative boundaries, valid YAML' },
+      { key: 'real_expertise', label: 'Real expertise & signal', hint: 'Domain-specific conventions & edge cases vs. generic textbook filler' },
+      { key: 'context_economy', label: 'Context economy', hint: 'Under 500 lines / ~5,000 tokens; omits what the agent already knows' },
+      { key: 'progressive_disclosure', label: 'Progressive disclosure', hint: 'Zero orphaned files, valid links, explicit load triggers (N/A if lean)' },
+      { key: 'calibrated_control', label: 'Calibrated control', hint: 'Specificity matched to fragility; defaults over menus; non-interactive scripts' },
+      { key: 'failure_defenses', label: 'Failure-mode defenses', hint: 'Concrete inline Gotchas + validation loops / dry-runs on mutations' },
+      { key: 'structural_fitness', label: 'Structural fitness', hint: 'Scannable under long context; avoids dense multi-constraint prose walls' },
+    ];
+
+    const FIX_HINTS = {
+      MISSING_FRONTMATTER: 'Skill Builder automatically emits YAML frontmatter when a skill name is set.',
+      UNCLOSED_FRONTMATTER: 'Check frontmatter delimiters.',
+      UNQUOTED_COLON: 'Folded block scalar (description: >-) automatically protects colons.',
+      MISSING_NAME: 'Enter a lowercase hyphenated skill name in Section 1.',
+      INVALID_NAME_FORMAT: 'Use lowercase letters, numbers, and hyphens only (e.g. my-skill).',
+      MISSING_DESCRIPTION: 'Fill in "What this skill does" and "When to trigger" in Section 1.',
+      ANGLE_BRACKETS_IN_DESC: 'Angle brackets (< >) are automatically stripped from frontmatter.',
+      SHORT_DESCRIPTION: 'Expand "What this skill does" and "When to trigger" with real user phrases.',
+      MISSING_TRIGGER_WHEN: 'Fill in "When to trigger" in Section 1 (e.g. "Use when...").',
+      MISSING_TRIGGER_BOUNDARY: 'Fill in "Negative boundary" in Section 1 ("Don\'t use for...") if sibling skills overlap.',
+      OVER_LINE_LIMIT: 'Move conditional bulk into a references/ file in Section 4.',
+      NEAR_LINE_LIMIT: 'Trim redundant wording or split conditional rules into references/.',
+      OVER_TOKEN_LIMIT: 'Split detailed specs/tables into references/ loaded only when needed.',
+      NEAR_TOKEN_LIMIT: 'Trim anything the agent already knows without being told.',
+      ORPHANED_FILE: 'Every file in Section 4 is linked automatically; verify its path is valid.',
+      BROKEN_LINK: 'Add the referenced file in Section 4 or fix the relative path in your workflow text.',
+      VAGUE_REFERENCE_TRIGGER: 'Replace "see references/ for details" with an explicit load condition: "Read references/X.md when Y occurs."',
+      INTERACTIVE_SCRIPT: 'Replace input(), read -p, or readline.createInterface with CLI flags/args.',
+      GENERIC_FILLER: 'Remove textbook headings ("What is ...") or platitudes ("follow best practices") and replace with concrete project rules.',
+      DENSE_PROSE_WALL: 'Split long paragraphs (>80 words) into shorter steps or lift hard constraints into ## Gotchas.',
+      NO_GOTCHAS_SECTION: 'Add at least one concrete trap in Section 3 (## Gotchas).',
+    };
+
+    let spec = deepClone(ARCHETYPES.lean);
+    let ui = {
+      activePreviewFile: 'SKILL.md',
+      filter: 'all',
+      lastBundle: {},
+      lastAudit: null,
+    };
+
+    function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.add('hidden'), 2300);
+    }
+
+    // Theme
+    function initTheme() {
+      const saved = localStorage.getItem('skill-builder-theme');
+      if (saved === 'light' || saved === 'dark') document.documentElement.setAttribute('data-theme', saved);
+      updateThemeBtn();
+    }
+    function isDark() {
+      const explicit = document.documentElement.getAttribute('data-theme');
+      if (explicit) return explicit === 'dark';
+      return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    }
+    function updateThemeBtn() {
+      document.getElementById('themeToggleBtn').textContent = isDark() ? '☀ Light' : '☾ Dark';
+    }
+    document.getElementById('themeToggleBtn').addEventListener('click', () => {
+      const next = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('skill-builder-theme', next);
+      updateThemeBtn();
+    });
+
+    // Normalization & Generation Engine (exact parity with skill_builder.py)
+    function normalizeName(raw) {
+      const cleaned = (raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/-{2,}/g, '-').replace(/^[-_]+|[-_]+$/g, '');
+      return cleaned || 'my-skill';
+    }
+
+    function titleFromName(name) {
+      return name.split(/[-_]+/).filter(Boolean).map(p => p[0].toUpperCase() + p.slice(1)).join(' ') || 'My Skill';
+    }
+
+    function sanitizeDesc(text) {
+      return (text || '').replace(/[<>]/g, '').replace(/\s+/g, ' ').trim();
+    }
+
+    function composeDescription(summary, when, dontUse) {
+      const parts = [];
+      let s = sanitizeDesc(summary);
+      if (s) {
+        if (!/[.!?]$/.test(s)) s += '.';
+        parts.push(s);
+      }
+      let w = sanitizeDesc(when);
+      if (w) {
+        if (!/\b(?:use\s+(?:this\s+skill\s+)?when|use\s+for|trigger\s+when|activate\s+when|invoke\s+when)\b/i.test(w)) {
+          w = 'Use when ' + (w.length > 1 ? w[0].toLowerCase() + w.slice(1) : w);
+        }
+        if (!/[.!?]$/.test(w)) w += '.';
+        parts.push(w);
+      }
+      let d = sanitizeDesc(dontUse);
+      if (d) {
+        if (!/\b(?:don'?t\s+use|do\s+not\s+use|not\s+for|rather\s+than)\b/i.test(d)) {
+          d = "Don't use for " + (d.length > 1 ? d[0].toLowerCase() + d.slice(1) : d);
+        }
+        if (!/[.!?]$/.test(d)) d += '.';
+        parts.push(d);
+      }
+      return parts.join(' ').trim();
+    }
+
+    function wrapText(text, width = 76) {
+      const words = text.split(/\s+/).filter(Boolean);
+      const lines = [];
+      let cur = '';
+      for (const word of words) {
+        if (!cur) cur = word;
+        else if (cur.length + 1 + word.length <= width) cur += ' ' + word;
+        else { lines.push(cur); cur = word; }
+      }
+      if (cur) lines.push(cur);
+      return lines;
+    }
+
+    function formatYamlDescription(desc) {
+      const clean = sanitizeDesc(desc);
+      if (!clean) return ['description: ""'];
+      if (clean.length > 72 || clean.includes(': ') || clean.includes('"') || clean.includes("'")) {
+        return ['description: >-'].concat(wrapText(clean, 76).map(l => '  ' + l));
+      }
+      return ['description: ' + clean];
+    }
+
+    function generateScriptTemplate(relPath, loadWhen) {
+      const lower = relPath.toLowerCase();
+      const desc = (loadWhen || `Deterministic helper script (${relPath.split('/').pop()}).`).replace(/"/g, "'");
+      if (lower.endsWith('.py')) {
+        return `#!/usr/bin/env python3\n"""${desc}\n\nZero external dependencies (Python 3.9+ stdlib only). Non-interactive.\n"""\n\nfrom __future__ import annotations\n\nimport argparse\nimport json\nimport sys\nfrom pathlib import Path\n\n\ndef run_check(target: Path) -> dict:\n    if not target.exists():\n        return {"ok": False, "target": str(target), "errors": ["Target path does not exist."]}\n    return {"ok": True, "target": str(target), "errors": []}\n\n\ndef main() -> int:\n    parser = argparse.ArgumentParser(description="${desc}")\n    parser.add_argument("target", help="Target file or directory to inspect")\n    parser.add_argument("--json", action="store_true", help="Emit JSON output")\n    args = parser.parse_args()\n    result = run_check(Path(args.target))\n    if args.json:\n        print(json.dumps(result, indent=2))\n    else:\n        tag = "PASS" if result["ok"] else "FAIL"\n        print(f"[{tag}] {result['target']}")\n        for err in result["errors"]:\n            print(f"  - {err}", file=sys.stderr)\n    return 0 if result["ok"] else 1\n\n\nif __name__ == "__main__":\n    sys.exit(main())\n`;
+      }
+      if (/\.(sh|bash|zsh)$/.test(lower)) {
+        return `#!/usr/bin/env bash\nset -euo pipefail\n\n# ${desc}\n# Non-interactive: accepts positional arguments/flags only.\n\nif [[ "\${1:-}" == "--help" || "\${1:-}" == "-h" || \$# -lt 1 ]]; then\n  echo "Usage: \$0 <target-path>"\n  exit \$([[ \$# -lt 1 ]] && echo 2 || echo 0)\nfi\n\nTARGET="\$1"\nif [[ ! -e "\$TARGET" ]]; then\n  echo "Error: target not found: \$TARGET" >&2\n  exit 1\nfi\n\necho "PASS: \$TARGET"\n`;
+      }
+      if (/\.(js|mjs|cjs|ts)$/.test(lower)) {
+        return `#!/usr/bin/env node\n// ${desc}\n// Non-interactive CLI helper (zero external dependencies).\n\nimport fs from 'node:fs';\n\nconst args = process.argv.slice(2);\nif (args.includes('--help') || args.includes('-h') || args.length === 0) {\n  console.log('Usage: node ${relPath} <target-path> [--json]');\n  process.exit(args.length === 0 ? 2 : 0);\n}\nconst jsonMode = args.includes('--json');\nconst target = args.find(a => !a.startsWith('-'));\nconst exists = Boolean(target && fs.existsSync(target));\nconst payload = { ok: exists, target, errors: exists ? [] : ['Target path does not exist.'] };\nif (jsonMode) console.log(JSON.stringify(payload, null, 2));\nelse console.log(\`[\${payload.ok ? 'PASS' : 'FAIL'}] \${target}\`);\nprocess.exit(payload.ok ? 0 : 1);\n`;
+      }
+      return `# ${relPath.split('/').pop()}\n\n${desc}\n`;
+    }
+
+    function generateReferenceTemplate(relPath, loadWhen) {
+      const stem = relPath.split('/').pop().replace(/\.[^.]+$/, '');
+      const heading = titleFromName(stem);
+      const condition = loadWhen || `Load \`${relPath}\` only when its specific scenario applies.`;
+      return `# ${heading}\n\n${condition}\n\n## Rules & Details\n\n- Replace this placeholder with concrete domain rules, error codes, or examples.\n`;
+    }
+
+    function renderSkillMd(s) {
+      const normName = normalizeName(s.name);
+      const title = (s.title || '').trim() || titleFromName(normName);
+      const desc = composeDescription(s.summary, s.trigger_when, s.trigger_dont);
+
+      const lines = ['---', `name: ${normName}`, ...formatYamlDescription(desc), '---', '', `# ${title}`, ''];
+      const lead = (s.purpose || '').trim() || (s.summary || '').trim();
+      if (lead) { lines.push(lead, ''); }
+
+      const activeSteps = (s.steps || []).filter(st => (st.title || '').trim() || (st.detail || '').trim());
+      if (activeSteps.length > 0) {
+        lines.push('## Workflow', '');
+        activeSteps.forEach((st, idx) => {
+          const prefix = s.include_checklist ? '- [ ]' : `${idx + 1}.`;
+          const t = (st.title || '').trim();
+          const d = (st.detail || '').trim();
+          if (t && d) lines.push(`${prefix} **${t}** — ${d}`);
+          else if (t) lines.push(`${prefix} **${t}**`);
+          else lines.push(`${prefix} ${d}`);
+        });
+        lines.push('');
+      }
+
+      const vl = s.validation_loop || {};
+      if (vl.enabled && ((vl.command || '').trim() || (vl.criteria || '').trim())) {
+        lines.push(vl.mode === 'plan-validate-execute' ? '## Plan-Validate-Execute Gate' : '## Verification', '');
+        if (vl.mode === 'plan-validate-execute') {
+          lines.push('Validate the structured plan before mutating files or external state:', '');
+        }
+        if ((vl.command || '').trim()) {
+          lines.push('```bash', vl.command.trim(), '```', '');
+        }
+        if ((vl.criteria || '').trim()) {
+          lines.push(`- **Pass criteria:** ${vl.criteria.trim()}`, '');
+        }
+      }
+
+      const bFiles = (s.bundled_files || []).filter(bf => (bf.path || '').trim());
+      if (bFiles.length > 0) {
+        lines.push('## Bundled Resources', '');
+        for (const bf of bFiles) {
+          const rel = bf.path.trim();
+          const lw = (bf.load_when || '').trim() || `Load \`${rel}\` when required.`;
+          if (lw.includes(rel)) lines.push(`- ${lw}`);
+          else lines.push(`- [\`${rel}\`](${rel}) — ${lw}`);
+        }
+        lines.push('');
+      }
+
+      const tpl = s.output_template || {};
+      if (tpl.enabled && (tpl.content || '').trim()) {
+        lines.push('## Output Template', '', '```' + (tpl.language || 'markdown'), tpl.content.trimEnd(), '```', '');
+      }
+
+      const activeGotchas = (s.gotchas || []).filter(g => (g.title || '').trim() || (g.detail || '').trim());
+      if (activeGotchas.length > 0) {
+        lines.push('## Gotchas', '');
+        for (const g of activeGotchas) {
+          const t = (g.title || '').trim();
+          const d = (g.detail || '').trim();
+          if (t && d) lines.push(`- **${t}:** ${d}`);
+          else if (t) lines.push(`- **${t}**`);
+          else lines.push(`- ${d}`);
+        }
+        lines.push('');
+      }
+
+      return lines.join('\n').trimEnd() + '\n';
+    }
+
+    function buildBundle(s) {
+      const bundle = { 'SKILL.md': renderSkillMd(s) };
+      for (const bf of (s.bundled_files || [])) {
+        const rel = (bf.path || '').trim();
+        if (!rel) continue;
+        const c = (bf.content || '').trimEnd();
+        bundle[rel] = (c ? c : (rel.startsWith('scripts/') ? generateScriptTemplate(rel, bf.load_when) : generateReferenceTemplate(rel, bf.load_when))).trimEnd() + '\n';
+      }
+      return bundle;
+    }
+
+    // Built-in Live Auditor (Parity with Agent Skill Auditor)
+    function parseFrontmatter(text) {
+      const issues = [];
+      if (!text.startsWith('---\n') && !text.startsWith('---\r\n')) {
+        issues.push({ severity: 'error', category: 'frontmatter', code: 'MISSING_FRONTMATTER', message: "SKILL.md must start with YAML frontmatter ('---')." });
+        return { fields: {}, body: text, issues };
+      }
+      const lines = text.split(/\r?\n/);
+      let endIdx = -1;
+      for (let i = 1; i < lines.length; i++) {
+        if (lines[i].trim() === '---') { endIdx = i; break; }
+      }
+      if (endIdx === -1) {
+        issues.push({ severity: 'error', category: 'frontmatter', code: 'UNCLOSED_FRONTMATTER', message: "Opening frontmatter '---' has no closing '---'." });
+        return { fields: {}, body: text, issues };
+      }
+      const fmLines = lines.slice(1, endIdx);
+      const body = lines.slice(endIdx + 1).join('\n');
+      const fields = {};
+      let i = 0;
+      while (i < fmLines.length) {
+        const raw = fmLines[i];
+        if (!raw.trim() || raw.trim().startsWith('#')) { i++; continue; }
+        const m = raw.match(/^([A-Za-z0-9_-]+)\s*:\s*(.*)$/);
+        if (!m) { i++; continue; }
+        const key = m[1], val = m[2].trim();
+        if (['>', '>-', '|', '|-'].includes(val)) {
+          const block = [];
+          i++;
+          while (i < fmLines.length && (fmLines[i].startsWith(' ') || fmLines[i].startsWith('\t') || fmLines[i].trim() === '')) {
+            if (fmLines[i].trim()) block.push(fmLines[i].trim());
+            i++;
+          }
+          fields[key] = block.join(' ');
+          continue;
+        }
+        if (val && !((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'")))) {
+          if (val.includes(': ')) {
+            issues.push({ severity: 'error', category: 'frontmatter', code: 'UNQUOTED_COLON', message: `Frontmatter '${key}' contains unquoted ': '.` });
+          }
+        }
+        fields[key] = val.replace(/^["']|["']$/g, '');
+        i++;
+      }
+      return { fields, body, issues };
+    }
+
+    function auditBundle(bundle, folderName) {
+      const text = bundle['SKILL.md'] || '';
+      const lines = text ? text.split(/\r?\n/).length : 0;
+      const estTokens = text ? Math.max(1, Math.floor(text.length / 4)) : 0;
+      const issues = [];
+
+      if (lines > 500) issues.push({ severity: 'error', category: 'budget', code: 'OVER_LINE_LIMIT', message: `SKILL.md is ${lines} lines (recommended max: 500).` });
+      else if (lines > 400) issues.push({ severity: 'warning', category: 'budget', code: 'NEAR_LINE_LIMIT', message: `SKILL.md is ${lines} lines (approaching 500-line guideline).` });
+
+      if (estTokens > 5000) issues.push({ severity: 'error', category: 'budget', code: 'OVER_TOKEN_LIMIT', message: `SKILL.md is ~${estTokens.toLocaleString()} tokens (recommended max: 5,000).` });
+      else if (estTokens > 4000) issues.push({ severity: 'warning', category: 'budget', code: 'NEAR_TOKEN_LIMIT', message: `SKILL.md is ~${estTokens.toLocaleString()} tokens (approaching 5,000-token guideline).` });
+
+      const { fields, body, issues: fmIssues } = parseFrontmatter(text);
+      issues.push(...fmIssues);
+
+      const name = (fields.name || '').trim();
+      const desc = (fields.description || '').trim();
+      if (!name) issues.push({ severity: 'error', category: 'frontmatter', code: 'MISSING_NAME', message: "Frontmatter is missing required 'name' field." });
+      else if (!/^[a-z0-9][a-z0-9_-]*$/.test(name)) issues.push({ severity: 'warning', category: 'frontmatter', code: 'INVALID_NAME_FORMAT', message: `Skill name '${name}' should be lowercase alphanumeric with hyphens.` });
+
+      if (!desc) {
+        issues.push({ severity: 'error', category: 'trigger', code: 'MISSING_DESCRIPTION', message: "Frontmatter is missing required 'description' field." });
+      } else {
+        if (desc.includes('<') || desc.includes('>')) issues.push({ severity: 'warning', category: 'trigger', code: 'ANGLE_BRACKETS_IN_DESC', message: "Description contains '<' or '>'." });
+        if (desc.length < 40) issues.push({ severity: 'warning', category: 'trigger', code: 'SHORT_DESCRIPTION', message: `Description is very brief (${desc.length} chars); include both what it does and when to trigger.` });
+        if (!/\b(?:use\s+(?:this\s+skill\s+)?when|use\s+for|trigger\s+when|activate\s+when|invoke\s+when)\b/i.test(desc)) issues.push({ severity: 'info', category: 'trigger', code: 'MISSING_TRIGGER_WHEN', message: "Description doesn't explicitly state when to activate ('Use when...')." });
+        if (!/\b(?:don'?t\s+use|do\s+not\s+use|not\s+for|rather\s+than)\b/i.test(desc)) issues.push({ severity: 'info', category: 'trigger', code: 'MISSING_TRIGGER_BOUNDARY', message: "No negative boundary ('Don't use for...'); consider adding one if sibling skills overlap." });
+      }
+
+      const bundledFiles = Object.keys(bundle).filter(k => k !== 'SKILL.md').sort();
+      const orphanedFiles = [];
+      for (const rel of bundledFiles) {
+        const base = rel.split('/').pop();
+        if (!body.includes(rel) && !body.includes(base)) {
+          orphanedFiles.push(rel);
+          issues.push({ severity: 'error', category: 'progressive_disclosure', code: 'ORPHANED_FILE', message: `Bundled file '${rel}' is never mentioned in SKILL.md.` });
+        }
+      }
+
+      const refMatches = body.match(/(?:(?:\.\/)?(?:references|scripts|assets|examples|resources)\/[A-Za-z0-9._\/\-]+)/g) || [];
+      const referenced = [...new Set(refMatches.map(r => r.replace(/^\.\//, '').replace(/[.,:;)`'"]+$/, '')))].filter(r => !r.endsWith('/'));
+      const brokenLinks = [];
+      for (const ref of referenced) {
+        if (!bundledFiles.includes(ref)) {
+          brokenLinks.push(ref);
+          issues.push({ severity: 'error', category: 'progressive_disclosure', code: 'BROKEN_LINK', message: `SKILL.md references '${ref}', which is not in the bundled files list.` });
+        }
+      }
+
+      const vagueRe = /\b(?:see|check|refer to)\s+`?(?:\.\/)?(?:references|scripts|assets|examples|resources)\/`?\s*(?:for\s+(?:more\s+)?details?|folder|directory)?/ig;
+      let vm;
+      while ((vm = vagueRe.exec(body)) !== null) {
+        const lineStart = body.lastIndexOf('\n', vm.index) + 1;
+        const prefix = body.slice(lineStart, vm.index).toLowerCase();
+        if (/\b(?:never|avoid|don'?t|not)\b/.test(prefix)) continue;
+        issues.push({ severity: 'warning', category: 'progressive_disclosure', code: 'VAGUE_REFERENCE_TRIGGER', message: "Found generic directory pointer ('see references/ for details'); specify the exact load condition." });
+        break;
+      }
+
+      for (const rel of bundledFiles) {
+        if (!rel.startsWith('scripts/')) continue;
+        const src = bundle[rel] || '';
+        const lower = rel.toLowerCase();
+        const joined = src.split(/\r?\n/).filter(ln => !ln.trim().startsWith('#') && !ln.trim().startsWith('//')).join('\n');
+        if (lower.endsWith('.py') && /(?:^|[^.\w])input\s*\(/.test(joined)) {
+          issues.push({ severity: 'warning', category: 'scripts', code: 'INTERACTIVE_SCRIPT', message: `Script '${rel}' calls Python input(); agent shells are non-interactive.` });
+        } else if (/\.(sh|bash|zsh)$/.test(lower) && /\bread\s+-[a-zA-Z]*p\b/.test(joined)) {
+          issues.push({ severity: 'warning', category: 'scripts', code: 'INTERACTIVE_SCRIPT', message: `Script '${rel}' uses interactive shell 'read -p'; agent shells are non-interactive.` });
+        } else if (/\.(js|mjs|cjs|ts)$/.test(lower) && /\breadline\.createInterface\b/.test(joined)) {
+          issues.push({ severity: 'warning', category: 'scripts', code: 'INTERACTIVE_SCRIPT', message: `Script '${rel}' uses readline.createInterface; agent shells are non-interactive.` });
+        }
+      }
+
+      const fillerChecks = [
+        [/^#{1,3}\s+what\s+is\b/im, "Textbook intro heading ('What is ...') — omit basics the agent already knows."],
+        [/\bhandle\s+errors\s+appropriately\b/i, "Generic boilerplate ('handle errors appropriately') — specify concrete error handling."],
+        [/\bfollow\s+best\s+practices\b/i, "Generic boilerplate ('follow best practices') — replace with specific conventions."],
+      ];
+      for (const [re, msg] of fillerChecks) {
+        if (re.test(body)) issues.push({ severity: 'warning', category: 'context_economy', code: 'GENERIC_FILLER', message: msg });
+      }
+
+      const prose = body.replace(/```[\s\S]*?```/g, '');
+      const denseParagraphs = [];
+      for (const chunk of prose.split(/\n\s*\n/)) {
+        const blocks = [];
+        let current = [];
+        for (const rawLine of chunk.split(/\r?\n/)) {
+          const stripped = rawLine.trim();
+          if (!stripped) continue;
+          if (/^(?:[-*+]\s+|\d+\.\s+)/.test(stripped)) {
+            if (current.length) blocks.push(current.join(' '));
+            current = [stripped];
+          } else current.push(stripped);
+        }
+        if (current.length) blocks.push(current.join(' '));
+        for (const block of blocks) {
+          if (!block || /^(#|\||>|---)/.test(block)) continue;
+          const words = block.split(/\s+/);
+          if (words.length >= 80) {
+            const preview = words.slice(0, 12).join(' ') + '...';
+            denseParagraphs.push({ words: words.length, preview });
+            issues.push({ severity: 'warning', category: 'scannability', code: 'DENSE_PROSE_WALL', message: `Dense paragraph (${words.length} words) starting with "${preview}".` });
+          }
+        }
+      }
+
+      const hasGotchas = /^#{1,3}\s+.*(?:gotcha|pitfall|caveat|failure\s+point|common\s+mistake|anti-pattern|trap)/im.test(body);
+      const hasValidation = /\b(?:validat|verif|re-run|dry[- ]run|check\s+the\s+output|confirm\s+all|repeat\s+until|test\s+case)\w*\b/i.test(body);
+      if (!hasGotchas) issues.push({ severity: 'info', category: 'failure_defenses', code: 'NO_GOTCHAS_SECTION', message: 'No dedicated Gotchas / Pitfalls section found.' });
+
+      const codes = new Set(issues.map(i => i.code));
+      const fillerHits = issues.filter(i => i.code === 'GENERIC_FILLER').length;
+      const rubric = {
+        trigger_description:
+          ['MISSING_DESCRIPTION', 'MISSING_FRONTMATTER', 'UNCLOSED_FRONTMATTER', 'UNQUOTED_COLON'].some(c => codes.has(c)) ? 'Weak'
+          : ['SHORT_DESCRIPTION', 'ANGLE_BRACKETS_IN_DESC', 'MISSING_TRIGGER_WHEN'].some(c => codes.has(c)) ? 'Moderate'
+          : (codes.has('MISSING_TRIGGER_BOUNDARY') && desc.length < 120) ? 'Moderate' : 'Strong',
+        real_expertise: fillerHits >= 2 ? 'Weak' : fillerHits === 1 ? 'Moderate' : 'Strong',
+        context_economy:
+          (codes.has('OVER_LINE_LIMIT') || codes.has('OVER_TOKEN_LIMIT')) ? 'Weak'
+          : (codes.has('NEAR_LINE_LIMIT') || codes.has('NEAR_TOKEN_LIMIT') || fillerHits >= 1) ? 'Moderate' : 'Strong',
+        progressive_disclosure:
+          (bundledFiles.length === 0 && lines <= 300 && !codes.has('BROKEN_LINK')) ? 'N/A'
+          : (codes.has('ORPHANED_FILE') || codes.has('BROKEN_LINK')) ? 'Weak'
+          : (codes.has('VAGUE_REFERENCE_TRIGGER') || (bundledFiles.length === 0 && lines > 300)) ? 'Moderate' : 'Strong',
+        calibrated_control: codes.has('INTERACTIVE_SCRIPT') ? 'Moderate' : 'Strong',
+        failure_defenses: (hasGotchas && hasValidation) ? 'Strong' : (hasGotchas || hasValidation) ? 'Moderate' : 'Weak',
+        structural_fitness: denseParagraphs.length >= 2 ? 'Weak' : denseParagraphs.length === 1 ? 'Moderate' : 'Strong',
+      };
+
+      const errs = issues.filter(i => i.severity === 'error').length;
+      const warns = issues.filter(i => i.severity === 'warning').length;
+      const readiness = errs > 0 ? 'High-Impact Defects' : (warns > 0 || Object.values(rubric).includes('Weak')) ? 'Needs Refinement' : 'Ship Ready';
+
+      return { name: name || folderName || 'my-skill', lines, estTokens, bundledFiles, orphanedFiles, brokenLinks, hasGotchas, hasValidation, issues, rubric, readiness };
+    }
+
+    // Pure Zero-Dependency ZIP Generator (CRC32 + Store format, UTF-8 filenames)
+    const CRC_TABLE = (() => {
+      const t = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+        t[i] = c >>> 0;
+      }
+      return t;
+    })();
+    function crc32(bytes) {
+      let c = 0xffffffff;
+      for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xff] ^ (c >>> 8);
+      return (c ^ 0xffffffff) >>> 0;
+    }
+    function buildZipBlob(entries) {
+      const enc = new TextEncoder();
+      const localParts = [];
+      const centralParts = [];
+      let offset = 0;
+
+      for (const { name, content } of entries) {
+        const nameBytes = enc.encode(name);
+        const dataBytes = enc.encode(content);
+        const crc = crc32(dataBytes);
+
+        const lh = new ArrayBuffer(30);
+        const lv = new DataView(lh);
+        lv.setUint32(0, 0x04034b50, true);
+        lv.setUint16(4, 20, true);
+        lv.setUint16(6, 0x0800, true); // UTF-8
+        lv.setUint16(8, 0, true);      // STORE
+        lv.setUint16(10, 0, true);
+        lv.setUint16(12, 0x5421, true);
+        lv.setUint32(14, crc, true);
+        lv.setUint32(18, dataBytes.length, true);
+        lv.setUint32(22, dataBytes.length, true);
+        lv.setUint16(26, nameBytes.length, true);
+        lv.setUint16(28, 0, true);
+        localParts.push(new Uint8Array(lh), nameBytes, dataBytes);
+
+        const cd = new ArrayBuffer(46);
+        const cv = new DataView(cd);
+        cv.setUint32(0, 0x02014b50, true);
+        cv.setUint16(4, 20, true);
+        cv.setUint16(6, 20, true);
+        cv.setUint16(8, 0x0800, true);
+        cv.setUint16(10, 0, true);
+        cv.setUint16(12, 0, true);
+        cv.setUint16(14, 0x5421, true);
+        cv.setUint32(16, crc, true);
+        cv.setUint32(20, dataBytes.length, true);
+        cv.setUint32(24, dataBytes.length, true);
+        cv.setUint16(28, nameBytes.length, true);
+        cv.setUint16(30, 0, true);
+        cv.setUint16(32, 0, true);
+        cv.setUint16(34, 0, true);
+        cv.setUint16(36, 0, true);
+        cv.setUint32(38, 0, true);
+        cv.setUint32(42, offset, true);
+        centralParts.push(new Uint8Array(cd), nameBytes);
+
+        offset += 30 + nameBytes.length + dataBytes.length;
+      }
+
+      const cdSize = centralParts.reduce((sum, p) => sum + p.length, 0);
+      const eocd = new ArrayBuffer(22);
+      const ev = new DataView(eocd);
+      ev.setUint32(0, 0x06054b50, true);
+      ev.setUint16(4, 0, true);
+      ev.setUint16(6, 0, true);
+      ev.setUint16(8, entries.length, true);
+      ev.setUint16(10, entries.length, true);
+      ev.setUint32(12, cdSize, true);
+      ev.setUint32(16, offset, true);
+      ev.setUint16(20, 0, true);
+
+      return new Blob([...localParts, ...centralParts, new Uint8Array(eocd)], { type: 'application/zip' });
+    }
+
+    function downloadBlob(filename, blob) {
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadCurrentZip() {
+      const folder = normalizeName(spec.name);
+      const entries = Object.keys(ui.lastBundle).sort().map(rel => ({
+        name: `${folder}/${rel}`,
+        content: ui.lastBundle[rel],
+      }));
+      downloadBlob(`${folder}.zip`, buildZipBlob(entries));
+      showToast(`Downloaded ${folder}.zip (${entries.length} files)`);
+    }
+
+    async function copyText(text, label) {
+      try { await navigator.clipboard.writeText(text); showToast(`Copied ${label}`); }
+      catch { showToast('Clipboard blocked — select and copy manually'); }
+    }
+
+    // Styling helpers
+    function badgeStyle(rating) {
+      if (rating === 'Strong' || rating === 'Ship Ready') return 'color:var(--success);border-color:var(--success);background:color-mix(in srgb, var(--success) 12%, transparent);';
+      if (rating === 'Moderate' || rating === 'Needs Refinement') return 'color:var(--warning);border-color:var(--warning);background:color-mix(in srgb, var(--warning) 12%, transparent);';
+      if (rating === 'Weak' || rating === 'High-Impact Defects') return 'color:var(--error);border-color:var(--error);background:color-mix(in srgb, var(--error) 12%, transparent);';
+      return 'color:var(--muted);border-color:var(--border);background:var(--content);';
+    }
+    function sevColor(sev) { return sev === 'error' ? 'var(--error)' : sev === 'warning' ? 'var(--warning)' : 'var(--muted)'; }
+
+    // Sync Form Controls from `spec`
+    function syncStaticInputsFromSpec() {
+      document.getElementById('skillNameInput').value = spec.name || '';
+      document.getElementById('skillTitleInput').value = spec.title || '';
+      document.getElementById('summaryInput').value = spec.summary || '';
+      document.getElementById('triggerWhenInput').value = spec.trigger_when || '';
+      document.getElementById('triggerDontInput').value = spec.trigger_dont || '';
+      document.getElementById('purposeInput').value = spec.purpose || '';
+      document.getElementById('controlModeSelect').value = spec.control_mode || 'calibrated';
+
+      document.getElementById('toggleChecklist').checked = Boolean(spec.include_checklist);
+      document.getElementById('toggleValidation').checked = Boolean(spec.validation_loop && spec.validation_loop.enabled);
+      document.getElementById('toggleTemplate').checked = Boolean(spec.output_template && spec.output_template.enabled);
+
+      document.getElementById('validationModeSelect').value = (spec.validation_loop && spec.validation_loop.mode) || 'validate';
+      document.getElementById('validateCmdInput').value = (spec.validation_loop && spec.validation_loop.command) || '';
+      document.getElementById('validateCriteriaInput').value = (spec.validation_loop && spec.validation_loop.criteria) || '';
+
+      document.getElementById('templateLangSelect').value = (spec.output_template && spec.output_template.language) || 'markdown';
+      document.getElementById('templateContentInput').value = (spec.output_template && spec.output_template.content) || '';
+
+      renderDynamicEditors();
+    }
+
+    function renderDynamicEditors() {
+      // Steps
+      const stepsEl = document.getElementById('stepsList');
+      if (!spec.steps || spec.steps.length === 0) {
+        stepsEl.innerHTML = `<div class="muted" style="padding:8px 0;">No workflow steps yet. Click <strong>+ Add Step</strong> above.</div>`;
+      } else {
+        stepsEl.innerHTML = spec.steps.map((st, idx) => {
+          const words = ((st.title || '') + ' ' + (st.detail || '')).trim().split(/\s+/).filter(Boolean).length;
+          const wordBadge = words >= 75 ? `<span style="color:var(--warning);font-weight:600;">${words} words (risk of prose wall)</span>` : `<span class="muted">${words} words</span>`;
+          return `<div class="item-card" data-step-idx="${idx}">
+            <div class="item-head">
+              <span class="item-num">Step ${idx + 1} · ${wordBadge}</span>
+              <div class="item-controls">
+                <button class="icon-btn" data-step-up="${idx}" title="Move up">↑</button>
+                <button class="icon-btn" data-step-down="${idx}" title="Move down">↓</button>
+                <button class="icon-btn del" data-step-del="${idx}" title="Remove step">&times;</button>
+              </div>
+            </div>
+            <input type="text" class="input" data-step-title="${idx}" placeholder="Step title (action verb)" value="${escapeHtml(st.title || '')}" />
+            <textarea rows="2" class="input" data-step-detail="${idx}" placeholder="Concrete command, check, or instruction (avoid vague boilerplate)">${escapeHtml(st.detail || '')}</textarea>
+          </div>`;
+        }).join('');
+
+        stepsEl.querySelectorAll('[data-step-title]').forEach(el => {
+          el.addEventListener('input', e => { spec.steps[Number(el.dataset.stepTitle)].title = e.target.value; renderOutputAndAudit(); });
+        });
+        stepsEl.querySelectorAll('[data-step-detail]').forEach(el => {
+          el.addEventListener('input', e => { spec.steps[Number(el.dataset.stepDetail)].detail = e.target.value; renderOutputAndAudit(); });
+        });
+        stepsEl.querySelectorAll('[data-step-up]').forEach(el => {
+          el.addEventListener('click', () => {
+            const i = Number(el.dataset.stepUp);
+            if (i > 0) { [spec.steps[i - 1], spec.steps[i]] = [spec.steps[i], spec.steps[i - 1]]; renderDynamicEditors(); renderOutputAndAudit(); }
+          });
+        });
+        stepsEl.querySelectorAll('[data-step-down]').forEach(el => {
+          el.addEventListener('click', () => {
+            const i = Number(el.dataset.stepDown);
+            if (i < spec.steps.length - 1) { [spec.steps[i + 1], spec.steps[i]] = [spec.steps[i], spec.steps[i + 1]]; renderDynamicEditors(); renderOutputAndAudit(); }
+          });
+        });
+        stepsEl.querySelectorAll('[data-step-del]').forEach(el => {
+          el.addEventListener('click', () => { spec.steps.splice(Number(el.dataset.stepDel), 1); renderDynamicEditors(); renderOutputAndAudit(); });
+        });
+      }
+
+      // Gotchas
+      const gotchasEl = document.getElementById('gotchasList');
+      if (!spec.gotchas || spec.gotchas.length === 0) {
+        gotchasEl.innerHTML = `<div class="muted" style="padding:8px 0;">No gotchas added yet. Adding 2–3 counter-intuitive failure traps raises Failure-Mode Defenses dramatically.</div>`;
+      } else {
+        gotchasEl.innerHTML = spec.gotchas.map((g, idx) => `
+          <div class="item-card">
+            <div class="item-head">
+              <span class="item-num">Gotcha ${idx + 1}</span>
+              <button class="icon-btn del" data-gotcha-del="${idx}" title="Remove gotcha">&times;</button>
+            </div>
+            <input type="text" class="input" data-gotcha-title="${idx}" placeholder="Trap title (e.g. CREATE INDEX locks writes)" value="${escapeHtml(g.title || '')}" />
+            <input type="text" class="input" data-gotcha-detail="${idx}" placeholder="Exact failure mode & concrete fix" value="${escapeHtml(g.detail || '')}" />
+          </div>
+        `).join('');
+
+        gotchasEl.querySelectorAll('[data-gotcha-title]').forEach(el => {
+          el.addEventListener('input', e => { spec.gotchas[Number(el.dataset.gotchaTitle)].title = e.target.value; renderOutputAndAudit(); });
+        });
+        gotchasEl.querySelectorAll('[data-gotcha-detail]').forEach(el => {
+          el.addEventListener('input', e => { spec.gotchas[Number(el.dataset.gotchaDetail)].detail = e.target.value; renderOutputAndAudit(); });
+        });
+        gotchasEl.querySelectorAll('[data-gotcha-del]').forEach(el => {
+          el.addEventListener('click', () => { spec.gotchas.splice(Number(el.dataset.gotchaDel), 1); renderDynamicEditors(); renderOutputAndAudit(); });
+        });
+      }
+
+      // Bundled Files
+      const bEl = document.getElementById('bundledEditorList');
+      if (!spec.bundled_files || spec.bundled_files.length === 0) {
+        bEl.innerHTML = `<div class="muted" style="padding:4px 0;">No bundled files. Keep it single-file unless conditional bulk (&gt;300 lines) or deterministic scripts are warranted.</div>`;
+      } else {
+        bEl.innerHTML = spec.bundled_files.map((bf, idx) => `
+          <div class="item-card">
+            <div class="item-head">
+              <code style="font-weight:600;">${escapeHtml(bf.path)}</code>
+              <button class="icon-btn del" data-bundled-del="${idx}" title="Remove file">&times;</button>
+            </div>
+            <div class="field">
+              <label>Explicit load condition in SKILL.md</label>
+              <input type="text" class="input" data-bundled-when="${idx}" value="${escapeHtml(bf.load_when || '')}" placeholder="Read ${escapeHtml(bf.path)} when..." />
+            </div>
+            <div class="field">
+              <label>File contents</label>
+              <textarea rows="4" class="code-editor" spellcheck="false" data-bundled-content="${idx}">${escapeHtml(bf.content || '')}</textarea>
+            </div>
+          </div>
+        `).join('');
+
+        bEl.querySelectorAll('[data-bundled-when]').forEach(el => {
+          el.addEventListener('input', e => { spec.bundled_files[Number(el.dataset.bundledWhen)].load_when = e.target.value; renderOutputAndAudit(); });
+        });
+        bEl.querySelectorAll('[data-bundled-content]').forEach(el => {
+          el.addEventListener('input', e => { spec.bundled_files[Number(el.dataset.bundledContent)].content = e.target.value; renderOutputAndAudit(); });
+        });
+        bEl.querySelectorAll('[data-bundled-del]').forEach(el => {
+          el.addEventListener('click', () => {
+            const removed = spec.bundled_files.splice(Number(el.dataset.bundledDel), 1)[0];
+            if (removed && ui.activePreviewFile === removed.path) ui.activePreviewFile = 'SKILL.md';
+            renderDynamicEditors();
+            renderOutputAndAudit();
+          });
+        });
+      }
+    }
+
+    function shellQuote(s) {
+      return "'" + String(s).replace(/'/g, "'\"'\"'") + "'";
+    }
+
+    function buildCliCommand(s) {
+      const parts = ['python3 skill_builder.py'];
+      const name = normalizeName(s.name);
+      parts.push(`  --name ${shellQuote(name)}`);
+      if ((s.title || '').trim()) parts.push(`  --title ${shellQuote(s.title.trim())}`);
+      if ((s.summary || '').trim()) parts.push(`  --summary ${shellQuote(s.summary.trim())}`);
+      if ((s.trigger_when || '').trim()) parts.push(`  --when ${shellQuote(s.trigger_when.trim())}`);
+      if ((s.trigger_dont || '').trim()) parts.push(`  --dont-use ${shellQuote(s.trigger_dont.trim())}`);
+      if ((s.purpose || '').trim()) parts.push(`  --purpose ${shellQuote(s.purpose.trim())}`);
+      if (s.include_checklist) parts.push('  --checklist');
+      for (const st of (s.steps || [])) {
+        if ((st.title || '').trim() || (st.detail || '').trim()) {
+          parts.push(`  --step ${shellQuote((st.title || '').trim() + '::' + (st.detail || '').trim())}`);
+        }
+      }
+      if (s.validation_loop && s.validation_loop.enabled) {
+        if (s.validation_loop.mode === 'plan-validate-execute') parts.push('  --plan-validate-execute');
+        if ((s.validation_loop.command || '').trim()) parts.push(`  --validate-cmd ${shellQuote(s.validation_loop.command.trim())}`);
+        if ((s.validation_loop.criteria || '').trim()) parts.push(`  --validate-criteria ${shellQuote(s.validation_loop.criteria.trim())}`);
+      }
+      for (const g of (s.gotchas || [])) {
+        if ((g.title || '').trim() || (g.detail || '').trim()) {
+          parts.push(`  --gotcha ${shellQuote((g.title || '').trim() + '::' + (g.detail || '').trim())}`);
+        }
+      }
+      for (const bf of (s.bundled_files || [])) {
+        const flag = bf.path.startsWith('scripts/') ? '--script' : bf.path.startsWith('assets/') ? '--asset' : '--reference';
+        parts.push(`  ${flag} ${shellQuote(bf.path + '::' + (bf.load_when || ''))}`);
+      }
+      parts.push('  --output-dir .agents/skills --strict');
+      return parts.join(' \\\n');
+    }
+
+    function buildCraftPrompt(s, audit) {
+      const name = normalizeName(s.name);
+      const lines = [
+        `Use /skill-craft to refine and ground the "${name}" Agent Skill draft using real commands, schemas, and failure traces from this repository.`,
+        '',
+        `Current draft status: ${audit.readiness} (${audit.lines} lines, ~${audit.estTokens} tokens, ${audit.bundledFiles.length} bundled files).`,
+        '',
+        'Current SKILL.md draft:',
+        '```markdown',
+        (ui.lastBundle['SKILL.md'] || '').trimEnd(),
+        '```',
+      ];
+      if (audit.issues.length > 0) {
+        lines.push('', 'Guardrail findings to resolve:');
+        audit.issues.forEach((iss, i) => {
+          lines.push(`${i + 1}. [${iss.severity.toUpperCase()} ${iss.code}] ${iss.message}`);
+        });
+      }
+      lines.push(
+        '',
+        'Instructions:',
+        '- Replace any placeholder commands or criteria with exact verified paths/flags from this repo.',
+        '- Cut anything an agent already knows without being told; keep SKILL.md lean (<500 lines).',
+        '- Keep every bundled file explicitly linked with a concrete load trigger, then audit with /skill-audit.'
+      );
+      return lines.join('\n');
+    }
+
+    function renderRubricChart(rubric) {
+      const counts = { Strong: 0, Moderate: 0, Weak: 0, 'N/A': 0 };
+      Object.values(rubric).forEach(v => { counts[v] = (counts[v] || 0) + 1; });
+      const segs = [
+        { label: 'Strong', count: counts.Strong, color: 'var(--success)' },
+        { label: 'Moderate', count: counts.Moderate, color: 'var(--warning)' },
+        { label: 'Weak', count: counts.Weak, color: 'var(--error)' },
+        { label: 'N/A', count: counts['N/A'], color: 'var(--muted)' },
+      ].filter(s => s.count > 0);
+      let x = 0;
+      const rects = segs.map(s => {
+        const w = (s.count / DIMENSIONS.length) * 100;
+        const r = `<rect x="${x}%" y="0" width="${w}%" height="10" fill="${s.color}"></rect>`;
+        x += w;
+        return r;
+      }).join('');
+      const legend = segs.map(s => `<span class="legend-item"><span class="swatch" style="background:${s.color};"></span>${s.label}: <strong style="color:var(--fg);">${s.count}</strong></span>`).join('');
+      document.getElementById('rubricChart').innerHTML = `<svg width="100%" height="10" viewBox="0 0 100 10" preserveAspectRatio="none" style="border-radius:999px;overflow:hidden;display:block;">${rects}</svg><div class="legend">${legend}</div>`;
+    }
+
+    function renderPrinciples(audit) {
+      const checks = [
+        {
+          title: '1. Sharp Routing Contract',
+          pass: audit.rubric.trigger_description === 'Strong',
+          desc: 'States what the skill does, natural phrases for when to trigger, and negative boundaries (Don\'t use for...) in parser-safe YAML.',
+        },
+        {
+          title: '2. Real Expertise, Zero Filler',
+          pass: audit.rubric.real_expertise === 'Strong',
+          desc: 'Cuts textbook introductions ("What is...") and platitudes ("follow best practices") so every token earns its keep.',
+        },
+        {
+          title: '3. Context Economy (<500 lines / ~5k tokens)',
+          pass: audit.rubric.context_economy === 'Strong',
+          desc: 'Keeps SKILL.md lean so core directives survive long contexts instead of getting buried or truncated.',
+        },
+        {
+          title: '4. Anti-Tunnel-Vision Progressive Disclosure',
+          pass: audit.rubric.progressive_disclosure === 'Strong' || audit.rubric.progressive_disclosure === 'N/A',
+          desc: 'Compact skills stay single-file (N/A); bundled files always carry explicit load triggers with zero orphans or broken links.',
+        },
+        {
+          title: '5. Calibrated Control & Non-Interactive Scripts',
+          pass: audit.rubric.calibrated_control === 'Strong',
+          desc: 'Prescriptive on fragile/irreversible steps, flexible where judgment applies, and strictly non-interactive CLI scripts.',
+        },
+        {
+          title: '6. Failure-Mode Defenses & Scannability',
+          pass: audit.rubric.failure_defenses === 'Strong' && audit.rubric.structural_fitness === 'Strong',
+          desc: 'Pairs concrete inline Gotchas with verification loops and avoids dense >80-word prose walls.',
+        },
+      ];
+      const passed = checks.filter(c => c.pass).length;
+      document.getElementById('principlesPassBadge').textContent = `${passed}/${checks.length}`;
+      document.getElementById('principlesGrid').innerHTML = checks.map(c => {
+        const color = c.pass ? 'var(--success)' : 'var(--warning)';
+        return `<div class="principle-card" style="border-color:color-mix(in srgb, ${color} 40%, var(--card-border));">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+            <strong style="font-size:13px;">${escapeHtml(c.title)}</strong>
+            <span class="pill" style="color:${color};border-color:${color};background:color-mix(in srgb, ${color} 12%, transparent);">${c.pass ? '✓ Passing' : 'Needs work'}</span>
+          </div>
+          <p class="muted" style="margin:0;">${escapeHtml(c.desc)}</p>
+        </div>`;
+      }).join('');
+    }
+
+    function renderOutputAndAudit() {
+      // Toggle visibility
+      const hasChecklist = Boolean(spec.include_checklist);
+      const hasVal = Boolean(spec.validation_loop && spec.validation_loop.enabled);
+      const hasTpl = Boolean(spec.output_template && spec.output_template.enabled);
+      document.getElementById('chipChecklist').classList.toggle('active', hasChecklist);
+      document.getElementById('chipValidation').classList.toggle('active', hasVal);
+      document.getElementById('chipTemplate').classList.toggle('active', hasTpl);
+      document.getElementById('validationCard').classList.toggle('hidden', !hasVal);
+      document.getElementById('templateCard').classList.toggle('hidden', !hasTpl);
+
+      const normName = normalizeName(spec.name);
+      document.getElementById('normalizedNameHint').textContent = `folder: ${normName}/`;
+
+      const rawDesc = [spec.summary, spec.trigger_when, spec.trigger_dont].join(' ');
+      const yamlPill = document.getElementById('yamlSafetyPill');
+      if (rawDesc.includes('<') || rawDesc.includes('>')) {
+        yamlPill.textContent = 'Angle brackets auto-stripped';
+        yamlPill.setAttribute('style', badgeStyle('Moderate'));
+      } else if (rawDesc.includes(': ')) {
+        yamlPill.textContent = 'YAML >- protected';
+        yamlPill.setAttribute('style', badgeStyle('Strong'));
+      } else {
+        yamlPill.textContent = 'YAML Safe';
+        yamlPill.setAttribute('style', badgeStyle('Strong'));
+      }
+
+      const bundle = buildBundle(spec);
+      ui.lastBundle = bundle;
+      const audit = auditBundle(bundle, normName);
+      ui.lastAudit = audit;
+
+      // Header readiness
+      const hPill = document.getElementById('headerReadiness');
+      hPill.textContent = audit.readiness;
+      hPill.setAttribute('style', badgeStyle(audit.readiness));
+
+      // Metrics
+      document.getElementById('lineCountLabel').textContent = `${audit.lines} / 500`;
+      const lineBar = document.getElementById('lineBar');
+      lineBar.style.width = `${Math.min(100, Math.round((audit.lines / 500) * 100))}%`;
+      lineBar.style.background = audit.lines > 500 ? 'var(--error)' : audit.lines > 400 ? 'var(--warning)' : 'var(--success)';
+
+      document.getElementById('tokenCountLabel').textContent = `~${audit.estTokens.toLocaleString()} / 5,000`;
+      const tokBar = document.getElementById('tokenBar');
+      tokBar.style.width = `${Math.min(100, Math.round((audit.estTokens / 5000) * 100))}%`;
+      tokBar.style.background = audit.estTokens > 5000 ? 'var(--error)' : audit.estTokens > 4000 ? 'var(--warning)' : 'var(--success)';
+
+      document.getElementById('errCount').textContent = audit.issues.filter(i => i.severity === 'error').length;
+      document.getElementById('warnCount').textContent = audit.issues.filter(i => i.severity === 'warning').length;
+      document.getElementById('infoCount').textContent = audit.issues.filter(i => i.severity === 'info').length;
+
+      document.getElementById('bundledCountLabel').textContent = `${audit.bundledFiles.length} ${audit.bundledFiles.length === 1 ? 'file' : 'files'}`;
+      const orphanEl = document.getElementById('orphanCountLabel');
+      orphanEl.textContent = `${audit.orphanedFiles.length} orphaned`;
+      orphanEl.style.color = audit.orphanedFiles.length > 0 ? 'var(--error)' : 'var(--success)';
+
+      const allFiles = Object.keys(bundle).sort((a, b) => (a === 'SKILL.md' ? -1 : b === 'SKILL.md' ? 1 : a.localeCompare(b)));
+      document.getElementById('filesCountBadge').textContent = allFiles.length;
+      if (!bundle[ui.activePreviewFile]) ui.activePreviewFile = 'SKILL.md';
+
+      // Preview tabs
+      const pTabs = document.getElementById('previewFileTabs');
+      pTabs.innerHTML = allFiles.map(f => `<button class="file-tab mono ${f === ui.activePreviewFile ? 'active' : ''}" data-preview-file="${escapeHtml(f)}">${escapeHtml(f)}</button>`).join('');
+      pTabs.querySelectorAll('[data-preview-file]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          ui.activePreviewFile = btn.dataset.previewFile;
+          renderOutputAndAudit();
+        });
+      });
+      document.getElementById('livePreviewCode').textContent = bundle[ui.activePreviewFile] || '';
+
+      // Findings
+      const visible = ui.filter === 'all' ? audit.issues : audit.issues.filter(i => i.severity === ui.filter);
+      const findingsEl = document.getElementById('findingsList');
+      if (visible.length === 0) {
+        findingsEl.innerHTML = `<div class="finding" style="color:var(--success);">No ${ui.filter === 'all' ? '' : ui.filter + ' '}findings — ready to ship!</div>`;
+      } else {
+        findingsEl.innerHTML = visible.map(item => {
+          const hint = FIX_HINTS[item.code] || '';
+          return `<div class="finding">
+            <div class="finding-top">
+              <span style="color:${sevColor(item.severity)};font-weight:700;text-transform:uppercase;">${item.severity}</span>
+              <code>${escapeHtml(item.code)}</code>
+            </div>
+            <p>${escapeHtml(item.message)}</p>
+            ${hint ? `<p class="muted"><strong>Tip:</strong> ${escapeHtml(hint)}</p>` : ''}
+          </div>`;
+        }).join('');
+      }
+
+      // Rubric
+      renderRubricChart(audit.rubric);
+      document.getElementById('rubricRows').innerHTML = DIMENSIONS.map(d => {
+        const val = audit.rubric[d.key];
+        return `<div class="rubric-row">
+          <div>
+            <div style="font-size:12px;font-weight:600;">${d.label}</div>
+            <div class="muted">${d.hint}</div>
+          </div>
+          <span class="pill" style="${badgeStyle(val)}">${val}</span>
+        </div>`;
+      }).join('');
+
+      // Export tab content
+      const treeLines = [`${normName}/`];
+      allFiles.forEach((f, idx) => {
+        const connector = idx === allFiles.length - 1 ? '└── ' : '├── ';
+        const sz = new TextEncoder().encode(bundle[f]).length;
+        treeLines.push(`${connector}${f}  (${sz.toLocaleString()} bytes)`);
+      });
+      document.getElementById('bundleTree').textContent = treeLines.join('\n');
+      document.getElementById('cliCommandPreview').textContent = buildCliCommand(spec);
+      document.getElementById('craftPromptPreview').textContent = buildCraftPrompt(spec, audit);
+      if (document.activeElement !== document.getElementById('jsonSpecEditor')) {
+        document.getElementById('jsonSpecEditor').value = JSON.stringify(spec, null, 2);
+      }
+
+      renderPrinciples(audit);
+    }
+
+    // Reverse-import SKILL.md or skill-spec.json into Builder
+    function parseSkillMdIntoSpec(text, extraFiles) {
+      const { fields, body } = parseFrontmatter(text);
+      const name = normalizeName(fields.name || 'imported-skill');
+      const desc = fields.description || '';
+
+      // Best-effort split of description into summary / when / dont
+      let summary = desc, when = '', dontUse = '';
+      const dontMatch = desc.match(/\b((?:Don't|Do not)\s+use\b[\s\S]*)$/i);
+      if (dontMatch) {
+        dontUse = dontMatch[1].trim();
+        summary = desc.slice(0, dontMatch.index).trim();
+      }
+      const whenMatch = summary.match(/\b(Use\s+(?:this\s+skill\s+)?when\b[\s\S]*|Use\s+for\b[\s\S]*)$/i);
+      if (whenMatch) {
+        when = whenMatch[1].trim();
+        summary = summary.slice(0, whenMatch.index).trim();
+      }
+
+      const titleMatch = body.match(/^#\s+(.+)$/m);
+      const title = titleMatch ? titleMatch[1].trim() : titleFromName(name);
+
+      // Extract steps & gotchas lightly
+      const steps = [];
+      const gotchas = [];
+      const sections = body.split(/^##\s+/m);
+      let purpose = '';
+      if (sections[0]) {
+        purpose = sections[0].replace(/^#\s+.+$/m, '').trim();
+      }
+      for (const sec of sections.slice(1)) {
+        const nl = sec.indexOf('\n');
+        const heading = (nl === -1 ? sec : sec.slice(0, nl)).trim().toLowerCase();
+        const content = (nl === -1 ? '' : sec.slice(nl + 1)).trim();
+        if (/gotcha|pitfall|caveat|failure\s+point|trap/.test(heading)) {
+          for (const line of content.split(/\r?\n/)) {
+            const m = line.match(/^\s*[-*]\s+\*\*(.+?)\*\*[:\s—-]*(.*)$/);
+            if (m) gotchas.push({ title: m[1].replace(/:$/, '').trim(), detail: m[2].trim() });
+            else if (/^\s*[-*]\s+/.test(line)) gotchas.push({ title: '', detail: line.replace(/^\s*[-*]\s+/, '').trim() });
+          }
+        } else if (/workflow|step|procedure/.test(heading)) {
+          for (const line of content.split(/\r?\n/)) {
+            const m = line.match(/^\s*(?:\d+\.|- \[ \]|[-*])\s+\*\*(.+?)\*\*[:\s—-]*(.*)$/);
+            if (m) steps.push({ title: m[1].trim(), detail: m[2].trim() });
+            else if (/^\s*(?:\d+\.|- \[ \])\s+/.test(line)) steps.push({ title: '', detail: line.replace(/^\s*(?:\d+\.|- \[ \])\s+/, '').trim() });
+          }
+        }
+      }
+
+      const bundled = (extraFiles || []).map(f => ({
+        path: f.path,
+        load_when: f.path.startsWith('scripts/') ? `Run \`${f.path}\` when deterministic validation is needed.` : `Read \`${f.path}\` when its specific condition applies.`,
+        content: f.content,
+      }));
+
+      return {
+        name,
+        title,
+        summary,
+        trigger_when: when,
+        trigger_dont: dontUse,
+        purpose,
+        control_mode: 'calibrated',
+        include_checklist: /- \[ \]/.test(body),
+        steps: steps.length ? steps : [{ title: 'Core step', detail: body.slice(0, 220).replace(/\s+/g, ' ').trim() }],
+        validation_loop: { enabled: false, mode: 'validate', command: '', criteria: '' },
+        output_template: { enabled: false, language: 'markdown', content: '' },
+        gotchas,
+        bundled_files: bundled,
+      };
+    }
+
+    async function handleImportFiles(fileList) {
+      const files = Array.from(fileList || []);
+      if (files.length === 0) return;
+
+      const jsonFile = files.find(f => f.name.endsWith('.json'));
+      if (jsonFile && files.length === 1) {
+        try {
+          const parsed = JSON.parse(await jsonFile.text());
+          spec = { ...deepClone(ARCHETYPES.blank), ...parsed };
+          syncStaticInputsFromSpec();
+          renderOutputAndAudit();
+          document.getElementById('demoBanner').classList.add('hidden');
+          showToast(`Imported JSON spec: ${spec.name}`);
+          return;
+        } catch {
+          showToast('Invalid JSON spec file');
+          return;
+        }
+      }
+
+      const skillFile = files.find(f => f.name === 'SKILL.md') || files.find(f => f.name.endsWith('.md'));
+      const extras = [];
+      for (const f of files) {
+        if (f === skillFile) continue;
+        const parts = (f.webkitRelativePath || f.name).split('/').filter(Boolean);
+        const subIdx = parts.findIndex(p => ['references', 'scripts', 'assets', 'examples', 'resources'].includes(p));
+        const rel = subIdx !== -1 ? parts.slice(subIdx).join('/') : (f.name.endsWith('.py') || f.name.endsWith('.sh') || f.name.endsWith('.mjs') ? `scripts/${f.name}` : `references/${f.name}`);
+        extras.push({ path: rel, content: await f.text() });
+      }
+
+      if (skillFile) {
+        spec = parseSkillMdIntoSpec(await skillFile.text(), extras);
+        syncStaticInputsFromSpec();
+        renderOutputAndAudit();
+        document.getElementById('demoBanner').classList.add('hidden');
+        showToast(`Imported ${skillFile.name} (${extras.length} bundled files)`);
+      } else if (extras.length > 0) {
+        spec.bundled_files = spec.bundled_files || [];
+        for (const ex of extras) {
+          if (!spec.bundled_files.some(b => b.path === ex.path)) {
+            spec.bundled_files.push({
+              path: ex.path,
+              load_when: ex.path.startsWith('scripts/') ? `Run \`${ex.path}\` when deterministic validation is needed.` : `Read \`${ex.path}\` when its scenario applies.`,
+              content: ex.content,
+            });
+          }
+        }
+        renderDynamicEditors();
+        renderOutputAndAudit();
+        showToast(`Added ${extras.length} bundled file(s)`);
+      }
+    }
+
+    function loadArchetype(key) {
+      if (!ARCHETYPES[key]) return;
+      spec = deepClone(ARCHETYPES[key]);
+      ui.activePreviewFile = 'SKILL.md';
+      syncStaticInputsFromSpec();
+      renderOutputAndAudit();
+      if (key === 'blank') {
+        document.getElementById('demoBanner').classList.add('hidden');
+      } else {
+        document.getElementById('demoArchetypeName').textContent = spec.name;
+        document.getElementById('demoBanner').classList.remove('hidden');
+      }
+    }
+
+    // Wire events
+    document.getElementById('skillNameInput').addEventListener('input', e => {
+      spec.name = e.target.value;
+      document.getElementById('demoBanner').classList.add('hidden');
+      renderOutputAndAudit();
+    });
+    document.getElementById('skillTitleInput').addEventListener('input', e => { spec.title = e.target.value; renderOutputAndAudit(); });
+    document.getElementById('summaryInput').addEventListener('input', e => { spec.summary = e.target.value; document.getElementById('demoBanner').classList.add('hidden'); renderOutputAndAudit(); });
+    document.getElementById('triggerWhenInput').addEventListener('input', e => { spec.trigger_when = e.target.value; renderOutputAndAudit(); });
+    document.getElementById('triggerDontInput').addEventListener('input', e => { spec.trigger_dont = e.target.value; renderOutputAndAudit(); });
+    document.getElementById('purposeInput').addEventListener('input', e => { spec.purpose = e.target.value; renderOutputAndAudit(); });
+    document.getElementById('controlModeSelect').addEventListener('change', e => { spec.control_mode = e.target.value; renderOutputAndAudit(); });
+
+    document.getElementById('toggleChecklist').addEventListener('change', e => { spec.include_checklist = e.target.checked; renderOutputAndAudit(); });
+    document.getElementById('toggleValidation').addEventListener('change', e => {
+      spec.validation_loop = spec.validation_loop || { enabled: false, mode: 'validate', command: '', criteria: '' };
+      spec.validation_loop.enabled = e.target.checked;
+      renderOutputAndAudit();
+    });
+    document.getElementById('toggleTemplate').addEventListener('change', e => {
+      spec.output_template = spec.output_template || { enabled: false, language: 'markdown', content: '' };
+      spec.output_template.enabled = e.target.checked;
+      renderOutputAndAudit();
+    });
+
+    document.getElementById('validationModeSelect').addEventListener('change', e => { spec.validation_loop.mode = e.target.value; renderOutputAndAudit(); });
+    document.getElementById('validateCmdInput').addEventListener('input', e => { spec.validation_loop.command = e.target.value; renderOutputAndAudit(); });
+    document.getElementById('validateCriteriaInput').addEventListener('input', e => { spec.validation_loop.criteria = e.target.value; renderOutputAndAudit(); });
+    document.getElementById('templateLangSelect').addEventListener('change', e => { spec.output_template.language = e.target.value; renderOutputAndAudit(); });
+    document.getElementById('templateContentInput').addEventListener('input', e => { spec.output_template.content = e.target.value; renderOutputAndAudit(); });
+
+    document.getElementById('addStepBtn').addEventListener('click', () => {
+      spec.steps.push({ title: '', detail: '' });
+      renderDynamicEditors();
+      renderOutputAndAudit();
+    });
+    document.getElementById('addGotchaBtn').addEventListener('click', () => {
+      spec.gotchas.push({ title: '', detail: '' });
+      renderDynamicEditors();
+      renderOutputAndAudit();
+    });
+
+    document.getElementById('addBundledBtn').addEventListener('click', () => {
+      const dir = document.getElementById('newFileDir').value;
+      const rawName = document.getElementById('newFileName').value.trim().replace(/^\/+/, '');
+      const rawTrigger = document.getElementById('newFileTrigger').value.trim();
+      if (!rawName || rawName.includes('..')) { showToast('Enter a valid filename (no "..")'); return; }
+      const rel = rawName.startsWith(dir) ? rawName : dir + rawName;
+      if (spec.bundled_files.some(b => b.path === rel)) { showToast(`${rel} is already in bundle`); return; }
+      const loadWhen = rawTrigger || (rel.startsWith('scripts/') ? `Run \`${rel}\` when deterministic verification is needed.` : `Read \`${rel}\` when its specific condition applies.`);
+      const content = rel.startsWith('scripts/') ? generateScriptTemplate(rel, loadWhen) : generateReferenceTemplate(rel, loadWhen);
+      spec.bundled_files.push({ path: rel, load_when: loadWhen, content });
+      document.getElementById('newFileName').value = '';
+      document.getElementById('newFileTrigger').value = '';
+      ui.activePreviewFile = rel;
+      renderDynamicEditors();
+      renderOutputAndAudit();
+      showToast(`Added ${rel}`);
+    });
+    document.getElementById('newFileName').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('addBundledBtn').click(); } });
+    document.getElementById('newFileTrigger').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); document.getElementById('addBundledBtn').click(); } });
+
+    document.getElementById('archetypeSelect').addEventListener('change', e => {
+      if (e.target.value) { loadArchetype(e.target.value); showToast(`Loaded archetype: ${e.target.value}`); }
+    });
+    document.getElementById('startBlankBannerBtn').addEventListener('click', () => {
+      document.getElementById('archetypeSelect').value = 'blank';
+      loadArchetype('blank');
+      showToast('Started blank skill');
+    });
+    document.getElementById('dismissDemoBtn').addEventListener('click', () => {
+      document.getElementById('demoBanner').classList.add('hidden');
+    });
+    document.getElementById('importInput').addEventListener('change', e => handleImportFiles(e.target.files));
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        ['studio', 'export', 'principles'].forEach(t => document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== target));
+      });
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        ui.filter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderOutputAndAudit();
+      });
+    });
+
+    ['downloadZipTopBtn', 'downloadZipInlineBtn', 'downloadZipMobileBtn', 'exportZipBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', downloadCurrentZip);
+    });
+    ['downloadSkillMdBtn', 'exportMdBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        downloadBlob('SKILL.md', new Blob([ui.lastBundle['SKILL.md'] || ''], { type: 'text/markdown' }));
+        showToast('Downloaded SKILL.md');
+      });
+    });
+    document.getElementById('exportSpecBtn').addEventListener('click', () => {
+      downloadBlob(`${normalizeName(spec.name)}-spec.json`, new Blob([JSON.stringify(spec, null, 2)], { type: 'application/json' }));
+      showToast('Downloaded skill-spec.json');
+    });
+
+    document.getElementById('copyActiveFileBtn').addEventListener('click', () => copyText(ui.lastBundle[ui.activePreviewFile] || '', ui.activePreviewFile));
+    ['copySkillTopBtn', 'copySkillMobileBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => copyText(ui.lastBundle['SKILL.md'] || '', 'SKILL.md'));
+    });
+    ['copyCraftPromptTopBtn', 'copyCraftPromptBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => copyText(document.getElementById('craftPromptPreview').textContent, '/skill-craft prompt'));
+    });
+    document.getElementById('copyCliBtn').addEventListener('click', () => copyText(document.getElementById('cliCommandPreview').textContent, 'CLI command'));
+    document.getElementById('copyJsonSpecBtn').addEventListener('click', () => copyText(document.getElementById('jsonSpecEditor').value, 'JSON spec'));
+    document.getElementById('applyJsonSpecBtn').addEventListener('click', () => {
+      try {
+        const parsed = JSON.parse(document.getElementById('jsonSpecEditor').value);
+        spec = { ...deepClone(ARCHETYPES.blank), ...parsed };
+        syncStaticInputsFromSpec();
+        renderOutputAndAudit();
+        showToast(`Applied JSON spec for "${normalizeName(spec.name)}"`);
+      } catch {
+        showToast('Invalid JSON — check syntax before applying');
+      }
+    });
+
+    // Global drag & drop to import SKILL.md or spec JSON
+    const rootEl = document.getElementById('appRoot');
+    ['dragenter', 'dragover'].forEach(ev => rootEl.addEventListener(ev, e => { e.preventDefault(); rootEl.classList.add('drop-active'); }));
+    ['dragleave', 'drop'].forEach(ev => rootEl.addEventListener(ev, e => { e.preventDefault(); rootEl.classList.remove('drop-active'); }));
+    rootEl.addEventListener('drop', e => handleImportFiles(e.dataTransfer.files));
+
+    initTheme();
+    document.getElementById('archetypeSelect').value = 'lean';
+    loadArchetype('lean');
+  </script>
+</body>
+</html>

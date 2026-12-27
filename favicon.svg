@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#18181b"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+  </defs>
+  <!-- Obsidian base with warm amber forge rim -->
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="12.5" fill="none" stroke="#d97706" stroke-opacity="0.5" stroke-width="2"/>
+  <!-- Faceted hexagonal forge crest -->
+  <path d="M32 9L51 20v24L32 55 13 44V20L32 9z" fill="url(#amber)"/>
+  <!-- Right facet shadow for companion depth -->
+  <path d="M32 9l19 11v24L32 55V9z" fill="#09090b" fill-opacity="0.28"/>
+  <!-- Inner dark core plate -->
+  <path d="M32 14.5L46 22.6v18.8L32 49.5 18 41.4V22.6L32 14.5z" fill="#09090b"/>
+  <!-- Forge spark + precision blueprint assembly brackets -->
+  <path d="M24 27h16M24 34h10" stroke="#fbbf24" stroke-width="3" stroke-linecap="round"/>
+  <path d="M38 31v10M33 36h10" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+</svg>

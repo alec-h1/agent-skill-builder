@@ -1,0 +1,29 @@
+name: Build Checks & Run Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Run unit tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Verify all built-in archetypes pass strict self-audit
+        run: |
+          for arch in lean validated progressive scripted; do
+            python3 skill_builder.py --archetype "$arch" --dry-run --strict
+          done
+      - name: Lint bundled companion skills
+        run: |
+          python3 .agents/skills/skill-audit/scripts/check_skill.py .agents/skills/skill-craft
+          python3 .agents/skills/skill-audit/scripts/check_skill.py .agents/skills/skill-audit
